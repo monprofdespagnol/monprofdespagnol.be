@@ -23,7 +23,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto;padding:0 18px}
 header.top{background:#1d1a14;color:#fff}
 header.top .wrap{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wrap}
-.logo{font:800 26px "Baloo 2",sans-serif;text-decoration:none;color:#fff}
+.logo{font:800 26px Archivo,sans-serif;text-decoration:none;color:#fff}
 .logo span{color:var(--sun)}
 nav.main{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
 nav.main a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:800;min-height:44px;display:inline-flex;align-items:center}
@@ -37,7 +37,7 @@ nav.main a[aria-current=page]{background:var(--sun);color:#1d1a14}
 .temas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;padding-block:28px}
 .tema{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px;text-decoration:none;display:block}
 .tema:hover{border-color:var(--or)}
-.tema .n{font:800 56px/1 "Baloo 2",sans-serif;color:var(--orD)}
+.tema .n{font:800 56px/1 Archivo,sans-serif;color:var(--orD)}
 .tema ul{margin:.4em 0 0;padding-left:1.1em;color:var(--soft)}
 .tema.soon{opacity:.55;pointer-events:none}
 .info{background:#e8541c;color:#fff}.info h3{color:#1d1a14!important}
@@ -74,11 +74,11 @@ input[type=text]{width:100%;max-width:420px}
 .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-bottom:16px}
 .gcard{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;color:var(--ink)}
 .gcard[aria-pressed=true]{border-color:var(--or);box-shadow:0 0 0 2px var(--or) inset}
-.gcard b{display:block;font:800 19px "Baloo 2",sans-serif}
+.gcard b{display:block;font:800 19px Archivo,sans-serif}
 .gcard small{color:var(--soft)}
 .stars{color:var(--orD);font-weight:800;letter-spacing:1px}
 .stage{min-height:300px}
-.q{font:800 clamp(26px,5vw,40px)/1.1 "Baloo 2",sans-serif;margin:10px 0 14px}
+.q{font:800 clamp(26px,5vw,40px)/1.1 Archivo,sans-serif;margin:10px 0 14px}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
 .opt{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px;min-height:54px;font-weight:700;text-align:left}
 .opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--bg))}
@@ -94,14 +94,14 @@ input[type=text]{width:100%;max-width:420px}
 .tile.done{background:color-mix(in srgb,var(--ok) 20%,var(--bg));color:var(--ink);border-color:var(--ok)}
 .tile.fr.open,.tile.fr.done{font-style:italic}
 .letters{display:flex;flex-wrap:wrap;gap:6px}
-.letters button{min-width:54px;min-height:54px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 20px "Baloo 2",sans-serif}
+.letters button{min-width:54px;min-height:54px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 20px Archivo,sans-serif}
 .gram{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
 table{border-collapse:collapse;width:100%}
 th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{font-size:15px;color:var(--soft)}
 .scroll{overflow-x:auto}
 .done-msg{text-align:center;padding:20px}
-.done-msg .big{font:800 54px "Baloo 2",sans-serif;color:var(--orD)}
+.done-msg .big{font:800 54px Archivo,sans-serif;color:var(--orD)}
 /* bienvenida */
 .frase{background:#1d1a14;color:#fff}
 .frase .wrap{padding-block:30px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
@@ -119,6 +119,18 @@ th{font-size:15px;color:var(--soft)}
 .paises span{background:#f6c600;color:#1d1a14;border-radius:999px;padding:6px 12px;font-weight:800;font-size:15px}
 .fuente{color:var(--soft);font-size:14px;margin-top:14px}
 @media(max-width:600px){.frase .wrap{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* outils */
+.chips{display:inline-flex;flex-wrap:wrap;gap:6px;vertical-align:middle}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:3px 11px;min-height:34px;font-weight:700;font-style:italic}
+button.chip:hover{border-color:var(--or)}
+button.chip::before{content:"\25B6\FE0E";font-style:normal;font-size:10px;color:var(--orD);margin-right:6px;vertical-align:1px}
+.ojo{background:color-mix(in srgb,var(--sun) 22%,var(--card));border-left:5px solid var(--sun);border-radius:10px;padding:10px 12px;margin-top:12px}
+.plus{margin-top:12px;border:2px dashed var(--line);border-radius:12px;padding:8px 12px}
+.plus summary{cursor:pointer;font-weight:800;color:var(--orD)}
+.box h3+p{margin-top:0}
+.outils .n{font-size:40px}
+@media(max-width:600px){nav.main{gap:2px;margin-left:0}nav.main a{padding:6px 10px;font-size:15px;min-height:40px}}
+.gram.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))}
 footer{background:#1d1a14;color:#e9dfc4;font-size:15px}
 footer .wrap{padding-block:20px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -129,7 +141,7 @@ footer .wrap{padding-block:20px}
 <header class="top"><div class="wrap">
   <a class="logo" href="#inicio">Mon prof <span>d’espagnol</span></a>
   <nav class="main" aria-label="Menu">
-    <a href="#inicio">Accueil</a><a href="#tema-0">Tema 0</a><a href="#tema-1">Tema 1</a>
+    <a href="#inicio">Accueil</a><a href="#tema-0">Tema 0</a><a href="#tema-1">Tema 1</a><a href="#gramatica">Gramática</a><a href="#pronunciacion">Pronunciación</a><a href="#vocabulario">Vocabulario</a>
   </nav>
 </div></header>
 
@@ -199,7 +211,7 @@ const CONJ={
  escribir:['escribo','escribes','escribe','escribimos','escribís','escriben']
 };
 const VFR={llamarse:'s’appeler',ser:'être',tener:'avoir',hablar:'parler',aprender:'apprendre',vivir:'habiter, vivre',estudiar:'étudier',trabajar:'travailler',comer:'manger',leer:'lire',escribir:'écrire'};
-const ABC=[['A','a'],['B','be'],['C','ce'],['D','de'],['E','e'],['F','efe'],['G','ge'],['H','hache'],['I','i'],['J','jota'],['K','ka'],['L','ele'],['M','eme'],['N','ene'],['Ñ','eñe'],['O','o'],['P','pe'],['Q','cu'],['R','erre'],['S','ese'],['T','te'],['U','u'],['V','uve'],['W','uve doble'],['X','equis'],['Y','i griega'],['Z','zeta']];
+const ABC=[['A','a'],['B','be'],['C','ce'],['D','de'],['E','e'],['F','efe'],['G','ge'],['H','hache'],['I','i'],['J','jota'],['K','ka'],['L','ele'],['M','eme'],['N','ene'],['Ñ','eñe'],['O','o'],['P','pe'],['Q','cu'],['R','erre'],['S','ese'],['T','te'],['U','u'],['V','uve'],['W','uve doble'],['X','equis'],['Y','ye'],['Z','zeta']];
 
 // nombres en lettres
 const U=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];
@@ -273,6 +285,12 @@ function home(){
  <div class="wrap"><div class="temas" style="padding-top:14px">
   ${TEMAS.map(t=>`<a class="tema" href="#${t.id}"><div class="n">${t.n}</div><h3>${esc(t.title)}</h3><p style="margin:0">${esc(t.sub)}</p><p class="stars" style="margin:.5em 0 0">${pct(t)}</p></a>`).join('')}
   <div class="tema soon"><div class="n">2</div><h3>Mi casa es tu casa</h3><p style="margin:0">Bientôt.</p></div>
+ </div></div>
+ <div class="wrap"><h2 style="margin:0">Pour progresser</h2></div>
+ <div class="wrap"><div class="temas outils" style="padding-top:14px">
+  <a class="tema" href="#gramatica"><div class="n">Aa</div><h3>Gramática y ortografía</h3><p style="margin:0">Le genre, le pluriel, la tilde et la ponctuation. Avec des exercices.</p></a>
+  <a class="tema" href="#pronunciacion"><div class="n">¡Oh!</div><h3>Pronunciación</h3><p style="margin:0">L’alphabet et tous les sons, à écouter et à répéter. Jeu : écoute et choisis.</p></a>
+  <a class="tema" href="#vocabulario"><div class="n">A–Z</div><h3>Vocabulario</h3><p style="margin:0">Tous les mots des thèmes au même endroit, avec un moteur de recherche.</p></a>
  </div></div>
  <section class="info"><div class="wrap">
   <div><h3>Comment ça marche ?</h3>Dans chaque thème : le <b>vocabulaire</b> avec le son, des <b>jeux</b> et un résumé de <b>grammaire</b>.</div>
@@ -475,13 +493,179 @@ function abc(p){
   $('#spo').textContent=parts.join(' · ');say(parts.join(', '),.8)});
 }
 
+// ============ boîte à outils : gramática, pronunciación, vocabulario ============
+const chips=s=>`<span class="chips">${(Array.isArray(s)?s:s.split(', ')).map(w=>canSpeak?`<button class="chip" data-say="${esc(w)}">${esc(w)}</button>`:`<span class="chip">${esc(w)}</span>`).join('')}</span>`;
+const ojo=h=>`<div class="ojo"><b>¡Ojo!</b> ${h}</div>`;
+const plus=(t,h)=>`<details class="plus"><summary>Pour aller plus loin${t?' : '+t:''}</summary>${h}</details>`;
+const tbl=(head,rows)=>`<div class="scroll"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const SRC='<p class="fuente">Sources : RAE et ASALE, <i>Ortografía de la lengua española</i> (2010) et <i>Diccionario panhispánico de dudas</i> ; RAE, note sur la tilde de « solo » (2023).</p>';
+
+function page(title,sub,tabs){
+ if(!tabs.some(x=>x[0]===state.tab))state.tab=tabs[0][0];
+ app.innerHTML=`<section class="thead"><div class="wrap"><h1>${title}</h1><p>${sub}</p></div></section>
+ <div class="wrap"><div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${state.tab===k}">${l}</button>`).join('')}</div><div class="panel" id="panel"></div></div>`;
+ app.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{state.tab=b.dataset.tab;state.game=null;page(title,sub,tabs);snap()}));
+ const p=$('#panel');tabs.find(x=>x[0]===state.tab)[2](p);p.querySelectorAll('.chip[data-say]').forEach(b=>b.addEventListener('click',()=>say(b.dataset.say,.8)));
+}
+
+// ---- mini-quiz à choix ----
+function mini(p,id,intro,items,n){
+ const box=document.createElement('div');box.className='box stage';p.appendChild(box);
+ const begin=()=>{const qs=shuf(items).slice(0,n||10);let i=0,ok=0;
+  const next=()=>{
+   if(i>=qs.length){const s=stars(ok/qs.length);saveBest('outils',id,s);
+    box.innerHTML=`<div class="done-msg"><div class="big">${ok} / ${qs.length}</div><p class="stars" style="font-size:28px">${starTxt(s)}</p><p>${s===3?'¡Perfecto! Bravo !':s>=1?'¡Muy bien! Encore un essai pour 3 étoiles ?':'¡Ánimo! Relis la règle et réessaie.'}</p><button class="btn or" id="ag">Rejouer</button></div>`;
+    box.querySelector('#ag').addEventListener('click',begin);return}
+   const q=qs[i];const opts=q.fixed?q.o:shuf(q.o);
+   box.innerHTML=`<div class="row" style="justify-content:space-between"><span class="hint">Question ${i+1} / ${qs.length}</span><span class="hint">Bonnes réponses : ${ok}</span></div><div class="bar"><i style="width:${i/qs.length*100}%"></i></div>
+   <div class="row"><p class="q"${q.q.length>18?' style="font-size:24px"':''}>${q.q}</p>${q.say&&canSpeak?`<button class="say" id="qs" aria-label="Écouter">${SPK}</button>`:''}</div>
+   <div class="opts">${opts.map((x,j)=>`<button class="opt" data-j="${j}">${esc(x)}</button>`).join('')}</div><div class="fb" id="mfb"></div><div id="mnx"></div>`;
+   if(q.say){const b=box.querySelector('#qs');if(b)b.addEventListener('click',()=>say(q.say,.75));say(q.say,.75)}
+   box.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{if(box.dataset.lock==='1')return;box.dataset.lock='1';
+    const g=opts[b.dataset.j]===q.o[0];if(g)ok++;b.classList.add(g?'good':'bad');box.querySelectorAll('.opt')[opts.indexOf(q.o[0])].classList.add('good');
+    const fb=box.querySelector('#mfb');fb.className='fb '+(g?'good':'bad');fb.innerHTML=(g?'¡Correcto! ':'Réponse : '+esc(q.o[0])+'. ')+'<span style="font-weight:400;color:var(--ink)">'+(q.why||'')+'</span>';
+    box.querySelector('#mnx').innerHTML='<button class="btn" style="margin-top:10px">Suivante</button>';box.querySelector('#mnx button').addEventListener('click',()=>{box.dataset.lock='0';i++;next()});box.querySelector('#mnx button').focus()}));
+  };next()};
+ box.innerHTML=`<p>${intro}</p><p class="stars">${starTxt(best('outils',id))}</p><button class="btn or" id="go">Commencer</button>`;
+ box.querySelector('#go').addEventListener('click',begin);
+}
+
+// ---------- GRAMÁTICA Y ORTOGRAFÍA ----------
+const GEN=[['problema','el','-ma d’origine grecque : masculin.'],['mano','la','exception : féminin en -o.'],['día','el','exception : masculin en -a.'],['foto','la','forme courte de la fotografía.'],['canción','la','-ción : féminin.'],['viaje','el','-aje : masculin.'],['ciudad','la','-dad : féminin.'],['color','el','-or : masculin (en français : la couleur).'],['leche','la','à apprendre (en français : le lait).'],['flor','la','exception : féminin en -or.'],['mapa','el','exception : masculin en -a.'],['costumbre','la','-umbre : féminin.'],['idioma','el','-ma d’origine grecque : masculin.'],['nariz','la','à apprendre (en français : le nez).'],['coche','el','mot en -e : à apprendre.'],['calle','la','mot en -e : à apprendre.'],['planeta','el','exception : masculin en -a.'],['sal','la','à apprendre (en français : le sel).'],['equipo','el','-o : masculin (en français : l’équipe).'],['sangre','la','à apprendre (en français : le sang).'],['árbol','el','consonne : à apprendre.'],['luz','la','consonne : à apprendre.'],['sofá','el','exception : masculin en -a.'],['moto','la','forme courte de la motocicleta.'],['amistad','la','-tad : féminin.'],['garaje','el','-aje : masculin.'],['clima','el','-ma d’origine grecque : masculin.'],['lunes','el','les jours sont masculins.'],['serie','la','-ie : féminin.'],['diente','el','à apprendre (en français : la dent).']];
+const PLU=[['el lápiz','los lápices','los lápizes','los lápizs','-z → -ces.'],['el profesor','los profesores','los profesors','los profesorés','consonne → + es.'],['el joven','los jóvenes','los jovenes','los jóvens','+ es, et la tilde apparaît pour garder la syllabe tonique.'],['la canción','las canciones','las canciónes','las cancións','+ es, et la tilde disparaît.'],['el autobús','los autobuses','los autobúses','los autobús','-s tonique → + es, sans tilde.'],['el lunes','los lunes','los luneses','los lunés','-s dans une syllabe non tonique : invariable.'],['el rey','los reyes','los reys','los reies','-y après voyelle → + es.'],['el café','los cafés','los caféses','los caféss','-é accentué → + s.'],['el examen','los exámenes','los examenes','los exámens','+ es, et la tilde apparaît.'],['la ciudad','las ciudades','las ciudads','las ciudáds','consonne → + es.'],['inglés','ingleses','inglés','ingléses','+ es, et la tilde disparaît.'],['feliz','felices','felizes','felizs','-z → -ces.'],['el país','los países','los paises','los paíss','-s tonique → + es ; la tilde reste (hiatus).'],['la vez','las veces','las vezes','las vezs','-z → -ces.'],['la clase','las clases','las clasees','las clasés','voyelle non accentuée → + s.']];
+const TIL=[['árbol','arbol','finit par -l (règle 2) mais la tonique est l’avant-dernière : tilde.'],['café','cafe','finit par une voyelle (règle 1) mais la tonique est la dernière : tilde.'],['música','musica','avant-avant-dernière syllabe : toujours une tilde.'],['examen','exámen','finit par -n, tonique sur l’avant-dernière : règle 1, pas de tilde.'],['lápiz','lapiz','finit par -z, tonique sur l’avant-dernière : tilde.'],['joven','jóven','finit par -n, tonique sur l’avant-dernière : pas de tilde.'],['francesa','francésa','finit par une voyelle, tonique sur l’avant-dernière : pas de tilde.'],['Madrid','Madríd','finit par -d, tonique sur la dernière : règle 2, pas de tilde.'],['día','dia','hiatus : i tonique à côté de a → tilde.'],['inglés','ingles','finit par -s mais la tonique est la dernière : tilde.'],['sábado','sabado','avant-avant-dernière syllabe : toujours une tilde.'],['amigos','amigós','finit par -s, tonique sur l’avant-dernière : pas de tilde.'],['fútbol','futbol','finit par -l mais la tonique est l’avant-dernière : tilde.'],['canciones','canciónes','finit par -s, tonique sur l’avant-dernière : pas de tilde.'],['solo','sólo','règle actuelle de la RAE : solo sans tilde.'],['hablar','hablár','finit par -r, tonique sur la dernière : pas de tilde.'],['ti','tí','mot d’une syllabe : jamais de tilde sur ti.'],['miércoles','miercoles','avant-avant-dernière syllabe : toujours une tilde.'],['Tú tienes tu libro.','Tu tienes tú libro.','tú (pronom) avec tilde, tu (ton) sans tilde.'],['¿Dónde vives?','¿Donde vives?','question : dónde prend une tilde.']];
+const PUN=[['¿Qué tal?','Qué tal?','¿ Qué tal ?','deux signes, collés aux mots.'],['¡Hola! ¿Qué tal?','¡Hola! ¿qué tal?','Hola! Qué tal?','après ! la phrase est finie : majuscule.'],['¿Qué tal? Bien.','¿Qué tal?. Bien.','¿Qué tal?, Bien.','jamais de point après ? ou !.'],['Soy belga.','Soy Belga.','soy belga','les nationalités s’écrivent en minuscule.'],['Hablo francés y español.','Hablo Francés y Español.','Hablo francés y Español.','les langues s’écrivent en minuscule.'],['El lunes tengo español.','El Lunes tengo español.','el lunes tengo español.','les jours en minuscule, mais majuscule en début de phrase.'],['Mi cumpleaños es el 3 de mayo.','Mi cumpleaños es el 3 de Mayo.','Mi Cumpleaños es el 3 de Mayo.','les mois en minuscule.'],['Hola, Ana.','Hola Ana.','Hola, ana.','virgule avant le prénom de la personne à qui on parle.'],['Querida Ana:','Querida Ana,','Querida Ana;','deux points après la salutation d’une lettre.'],['Y tú, ¿cómo te llamas?','Y tú, cómo te llamas?','Y tú ¿cómo te llamas?','le ¿ se place où commence la question, après la virgule.'],['¿Por qué estudias español?','¿Porque estudias español?','¿Por que estudias español?','pourquoi = por qué (deux mots, avec tilde).'],['Porque me gusta.','Por qué me gusta.','Porqué me gusta.','parce que = porque (un mot, sans tilde).']];
+
+function gGenero(p){p.innerHTML=`<div class="gram wide">
+ <div class="box"><h3>1. Les personnes et les animaux</h3><p>Les noms sont masculins (<i>el, un</i>) ou féminins (<i>la, una</i>). Le genre n’est pas toujours le même qu’en français : apprends toujours un mot avec son article.</p>
+ ${tbl(['Masculin','Féminin','Exemples'],[['-o','-a','el chico → la chica, el gato → la gata'],['consonne','+ a','el profesor → la profesora'],['-e, -ista','le même mot','el/la estudiante, el/la artista'],['mot différent','','el padre → la madre, el hombre → la mujer, el actor → la actriz']])}
+ ${ojo('Pour un groupe mixte, on utilise le masculin pluriel : <i>los padres</i> = le père et la mère ; <i>los hermanos</i> = les frères, ou les frères et sœurs.')}</div>
+ <div class="box"><h3>2. Les choses</h3><p>La terminaison donne souvent le genre :</p>
+ ${tbl(['Souvent masculins','Souvent féminins'],[['-o : el libro, el bolígrafo','-a : la casa, la mesa'],['-aje : el viaje, el paisaje','-ción, -sión : la canción, la televisión'],['-or : el color, el ordenador','-dad, -tad, -tud : la ciudad, la amistad'],['-ón : el balcón, el avión','-umbre : la costumbre'],['-ma (origine grecque) : el problema, el tema, el idioma','-ie : la serie']])}
+ ${ojo('Les noms en -e ou en consonne sont à apprendre : <i>el coche, el árbol, el lápiz</i> · <i>la noche, la calle, la clase, la flor, la luz</i>.')}</div>
+ <div class="box"><h3>Exceptions fréquentes</h3><ul><li>Masculins en -a : <i>el día, el mapa, el planeta, el sofá</i>.</li><li>Féminins en -o : <i>la mano, la foto, la moto, la radio</i> (formes courtes de <i>la fotografía, la motocicleta, la radiodifusión</i>).</li><li>Féminins en -or, -ón : <i>la flor, la razón</i> ; mais <i>el corazón</i>.</li></ul>
+ <h3>Toujours masculins</h3><p>les jours (<i>el lunes</i>), les mois, les couleurs (<i>el rojo</i>), les fleuves, mers et montagnes (<i>el Mediterráneo, los Pirineos</i>), les nombres (<i>el tres</i>).</p>
+ <h3>Toujours féminins</h3><p>les lettres (<i>la a, la eñe</i>), la plupart des sciences (<i>la física, las matemáticas</i>).</p></div>
+ <div class="box"><h3>3. Un nom, deux genres, deux sens</h3>${tbl(['Masculin','Féminin'],[['el policía : le policier','la policía : la policière ; la police'],['el capital : le capital (l’argent)','la capital : la capitale (la ville)'],['el cometa : la comète','la cometa : le cerf-volant']])}</div>
+ <div class="box"><h3>4. Genre différent en espagnol et en français</h3>${tbl(['Masculin en espagnol','Féminin en espagnol'],[['el color (la couleur)','la leche (le lait)'],['el dolor (la douleur)','la sangre (le sang)'],['el equipo (l’équipe)','la nariz (le nez)'],['el planeta (la planète)','la sal (le sel)'],['el diente (la dent)','la miel (le miel)'],['el mar (la mer)','la sonrisa (le sourire)'],['el minuto (la minute)','la legumbre (le légume)']])}
+ ${plus('el agua','<p>Les noms féminins qui commencent par <i>a-</i> ou <i>ha-</i> tonique prennent <i>el</i> ou <i>un</i> au singulier, mais restent féminins : <i>el agua fría, un aula pequeña</i> → <i>las aguas, las aulas</i>. Si le a- n’est pas tonique : <i>la amiga, la alumna</i>.</p>')}</div>
+ </div>${SRC}`}
+
+function gPlural(p){p.innerHTML=`<div class="gram wide">
+ <div class="box"><h3>5. Le féminin des adjectifs</h3><p>L’adjectif s’accorde avec le nom : <i>un chico alto, una chica alta, unos chicos altos</i>.</p>
+ ${tbl(['Masculin','Féminin','Exemples'],[['-o','-a','simpático → simpática'],['-or','-ora','trabajador → trabajadora'],['-án, -ín, -ón','-ana, -ina, -ona (sans tilde)','dormilón → dormilona'],['-e, -ista','invariable','inteligente, optimista'],['autre consonne','invariable','feliz, fácil, azul, joven']])}
+ ${ojo('<i>mejor, peor, mayor, menor</i> sont invariables : <i>mi hermana mayor</i>.')}</div>
+ <div class="box"><h3>Les adjectifs de nationalité</h3>${tbl(['Masculin','Féminin','Exemples'],[['consonne','+ a','español → española, francés → francesa, alemán → alemana'],['-o','-a','italiano → italiana'],['-a, -e, -í, -ú','invariable','belga, canadiense, marroquí, hindú']])}
+ <p>Attention à la tilde : <i>francés → francesa, alemán → alemana</i>.</p></div>
+ <div class="box"><h3>6. Le pluriel</h3>${tbl(['Le mot finit par…','Pluriel','Exemples'],[['voyelle non accentuée','+ s','chico → chicos, clase → clases'],['consonne','+ es','profesor → profesores, ciudad → ciudades'],['-z','-ces','lápiz → lápices, vez → veces'],['-y après voyelle','+ es','rey → reyes'],['-á, -é, -ó','+ s','sofá → sofás, café → cafés'],['-í, -ú','+ es ou + s','marroquí → marroquíes, menú → menús'],['-s, -x non tonique','invariable','el lunes → los lunes, la crisis → las crisis']])}
+ ${ojo('Un mot en -s dont la dernière syllabe est tonique prend -es : <i>el autobús → los autobuses, el país → los países, inglés → ingleses</i>. La syllabe tonique ne bouge pas : <i>joven → jóvenes, canción → canciones</i>.')}
+ ${plus('','<p>Pour les nationalités en -í, -ú, on préfère -es : <i>marroquíes, hindúes</i>. Certains noms n’existent qu’au pluriel : <i>las gafas, las vacaciones</i>. Cas rare : <i>carácter → caracteres</i>.</p>')}</div>
+ <div class="box"><h3>7. En resumen</h3>${tbl(['Masc.','Fém.','Masc. pl.','Fém. pl.'],[['chico','chica','chicos','chicas'],['estudiante','estudiante','estudiantes','estudiantes'],['profesor','profesora','profesores','profesoras'],['español','española','españoles','españolas'],['inglés','inglesa','ingleses','inglesas'],['alemán','alemana','alemanes','alemanas'],['feliz','feliz','felices','felices']])}</div>
+ </div>${SRC}`}
+
+function gAcento(p){p.innerHTML=`<div class="gram wide">
+ <div class="box"><h3>1. La syllabe tonique</h3><p>Chaque mot de deux syllabes ou plus a une syllabe plus forte : la <b>sílaba tónica</b>. En français, elle est toujours à la fin ; en espagnol, elle peut changer de place. Écoute bien :</p>
+ ${tbl(['Mot','Sens'],[[chips('papa'),'pomme de terre ; le pape'],[chips('papá'),'papa'],[chips('hablo'),'je parle'],[chips('habló'),'il/elle a parlé'],[chips('termino'),'je termine'],[chips('terminó'),'il/elle a terminé']])}
+ ${ojo('Il n’y a qu’un seul accent écrit : la <b>tilde</b> ( ´ ), sur á, é, í, ó, ú. Elle indique toujours la syllabe tonique. Mais toutes les syllabes toniques n’ont pas de tilde.')}</div>
+ <div class="box"><h3>2. Les règles de base</h3>
+ <p><b>Règle 1.</b> Le mot finit par une voyelle, <b>-n</b> ou <b>-s</b> → tonique sur l’<b>avant-dernière</b>, sans tilde : ${chips('amigo, se llaman, España, Carmen')}</p>
+ <p><b>Règle 2.</b> Le mot finit par une autre consonne → tonique sur la <b>dernière</b>, sans tilde : ${chips('llamar, español, feliz, nacionalidad')}</p>
+ <p>Si le mot ne suit pas ces règles → <b>tilde</b> : ${chips('café, balcón, francés, fútbol, árbol, lápiz')}</p>
+ <p><b>Règle 3.</b> Tonique sur l’avant-avant-dernière syllabe → toujours une tilde : ${chips('música, simpático, sábado, miércoles')}</p></div>
+ <div class="box"><h3>Méthode en 4 étapes</h3><ol><li>Je découpe en syllabes : ár-bol.</li><li>Je trouve la syllabe tonique : ÁR-bol.</li><li>Je regarde la dernière lettre : -l, donc règle 2 → la tonique « normale » serait la dernière.</li><li>Ce n’est pas le cas → tilde : <b>árbol</b>.</li></ol>
+ ${plus('aguda, llana, esdrújula',tbl(['Type','Syllabe tonique','Tilde quand ?','Exemples'],[['aguda','dernière','finit par voyelle, -n, -s','café, balcón / hablar, reloj'],['llana (grave)','avant-dernière','NE finit PAS par voyelle, -n, -s','fútbol, árbol / casa, joven'],['esdrújula','avant-avant-dernière','toujours','música, pájaro'],['sobresdrújula','avant','toujours','dígamelo']]))}</div>
+ <div class="box"><h3>3. Les mots d’une syllabe</h3><p>Pas de tilde : <i>fue, dio, vio, sol, mes, bien, ya, ti</i> (<i>para ti</i>). Sauf la tilde diacritique :</p>
+ ${tbl(['Avec tilde','Sans tilde','Exemple'],[['tú (toi)','tu (ton, ta)','Tú tienes tu libro.'],['él (il, lui)','el (le)','Él es el profesor.'],['mí (moi)','mi (mon, ma)','Es para mí: es mi cumpleaños.'],['sí (oui)','si (si)','Si quieres, di que sí.'],['té (le thé)','te (pronom)','¿Te preparo un té?'],['sé (je sais)','se (pronom)','No sé cómo se llama.'],['más (plus)','mas (mais, rare)','Quiero más pan.']])}</div>
+ <div class="box"><h3>4. Les mots pour poser une question</h3><p><i>qué, quién, cómo, dónde, cuándo, cuánto, cuál</i> prennent une tilde dans une question ou une exclamation :</p>
+ ${tbl(['Question / exclamation','Autre emploi'],[['¿Qué hora es?','Creo que es tarde.'],['¿Dónde vives?','Vivo donde vive mi abuela.'],['¿Cómo te llamas? ¡Cómo llueve!','Como estaba cansado, me fui.'],['¡Qué bonito!','El chico que habla es Yago.']])}
+ ${ojo('<i>¿Por qué?</i> = pourquoi ? (deux mots, tilde) · <i>porque</i> = parce que (un mot, sans tilde).')}
+ <p><b>Règle actuelle (RAE) :</b> <i>solo, este, ese, aquel</i> s’écrivent sans tilde. Dans de vieux textes, tu verras <i>sólo, éste</i> : ce n’était pas une faute à l’époque.</p></div>
+ <div class="box"><h3>5. La tilde peut apparaître ou disparaître</h3><p>La syllabe tonique ne bouge pas quand le mot change :</p>
+ ${tbl(['Changement','Exemples'],[['Pluriel','examen → exámenes, joven → jóvenes · lección → lecciones, inglés → ingleses'],['Féminin','francés → francesa, alemán → alemana'],['Pronoms attachés','mira → mírame, escucha → escúchame']])}
+ ${ojo('Les majuscules portent aussi la tilde : <i>Óscar, Álvaro, Ángela</i>.')}
+ ${plus('diphtongues et hiatus','<p>i et u sont des voyelles « faibles ». Sans accent, à côté d’une autre voyelle, elles forment une seule syllabe : <i>bien, cua-tro, ciu-dad</i>. Si le i ou le u est tonique à côté de a, e, o, on met toujours une tilde : <i>dí-a, tí-o, pa-ís, Ra-úl, Lu-cí-a</i>. Très utile pour <i>tenía, comía, vivía</i>.</p>')}</div>
+ </div>${SRC}`}
+
+function gPuntu(p){p.innerHTML=`<div class="gram wide">
+ <div class="box"><h3>1. ¿ … ? et ¡ … !</h3><p>Une question ou une exclamation s’écrit avec <b>deux signes</b> : un à l’envers au début, un à l’endroit à la fin.</p>
+ <p><i>¿Cómo te llamas? ¿Y tú? ¡Hola! ¡Qué bonito!</i></p>
+ ${ojo('Pourquoi un signe au début ? En espagnol, une question a souvent les mêmes mots qu’une affirmation : <i>Eres alemana.</i> → <i>¿Eres alemana?</i> Le signe annonce tout de suite qu’il faut changer d’intonation.')}</div>
+ <div class="box"><h3>2. Où mettre le signe d’ouverture ?</h3><p>Là où commence vraiment la question. Après une virgule, la question commence par une minuscule :</p>
+ <ul><li><i>Y tú, ¿cómo te llamas?</i></li><li><i>Ana, ¿quieres un café?</i></li><li><i>Por cierto, ¡qué bonito es Toledo!</i></li></ul></div>
+ <div class="box"><h3>3. Règles d’écriture</h3>${tbl(['Règle','Correct','Incorrect'],[['Pas d’espace entre le signe et le mot.','¿Qué tal?','✗ ¿ Qué tal ?'],['Jamais de point après ? ou !','¿Qué tal? Bien.','✗ ¿Qué tal?. Bien.'],['Phrase finie → majuscule ensuite.','¡Hola! ¿Qué tal?','✗ ¡Hola! ¿qué tal?'],['Toujours les deux signes.','¿Y tú? ¡Sí!','✗ Y tú? Sí!']])}
+ ${plus('','<p>Une phrase à la fois question et exclamation peut combiner les signes : <i>¡¿Qué dices?!</i></p>')}</div>
+ <div class="box"><h3>4. Autres signes</h3>${tbl(['Signe','En espagnol','Exemple'],[['la coma ( , )','avant ou après le prénom de la personne à qui on parle','Hola, Ana.'],['los dos puntos ( : )','après la salutation d’une lettre','Querida Ana:'],['las comillas ( « » )','sans espace à l’intérieur','Me dijo «hola».'],['la raya ( — )','dans un dialogue, collée au premier mot','—¿Cómo te llamas?']])}</div>
+ <div class="box"><h3>5. Majuscules et minuscules</h3>${tbl(['Majuscule','Minuscule (≠ français !)'],[['début de phrase','les jours et les mois : lunes, enero'],['prénoms et noms : Gema, Lucas','les langues : el español, el francés'],['pays et villes : España, Bruselas','les nationalités : los franceses, un chico belga'],['fêtes : Navidad, Semana Santa','les saisons : la primavera']])}</div>
+ </div>${SRC}`}
+
+function gEjer(p){p.innerHTML='<div class="gram" id="gj"></div>';const g=$('#gj');
+ const col=()=>{const d=document.createElement('div');g.appendChild(d);return d};
+ let c=col();c.insertAdjacentHTML('beforeend','<h3>¿El o la?</h3>');mini(c,'gen','Choisis l’article : masculin ou féminin ?',GEN.map(([w,a,why])=>({q:'… '+w,o:[a,a==='el'?'la':'el'],fixed:1,why,say:w})),10);
+ c=col();c.insertAdjacentHTML('beforeend','<h3>El plural</h3>');mini(c,'plu','Choisis le bon pluriel.',PLU.map(([s,a,b,d,why])=>({q:s,o:[a,b,d],why})),10);
+ c=col();c.insertAdjacentHTML('beforeend','<h3>¿Con o sin tilde?</h3>');mini(c,'til','Choisis la bonne orthographe.',TIL.map(([a,b,why])=>({q:'Quelle est la bonne forme ?',o:[a,b],why})),10);
+ c=col();c.insertAdjacentHTML('beforeend','<h3>La puntuación</h3>');mini(c,'pun','Choisis la phrase bien écrite.',PUN.map(([a,b,d,why])=>({q:'Quelle phrase est correcte ?',o:[a,b,d],why})),10);
+}
+
+function gramatica(){page('Gramática y ortografía','Le genre et le pluriel, l’accent écrit (la tilde) et la ponctuation. Explications en français, exemples en espagnol.',[['gen','El género',gGenero],['plu','Adjetivos y plural',gPlural],['acc','La acentuación',gAcento],['pun','La puntuación',gPuntu],['eje','Ejercicios',gEjer]])}
+
+// ---------- PRONUNCIACIÓN ----------
+const PARES=[['pero','perro','mais','chien'],['caro','carro','cher','chariot'],['cero','cerro','zéro','colline'],['coro','corro','chœur','je cours'],['casa','caza','maison','chasse'],['papa','papá','pomme de terre','papa'],['hablo','habló','je parle','il a parlé'],['termino','terminó','je termine','il a terminé'],['mesa','misa','table','messe'],['peso','piso','poids','appartement'],['luna','lona','lune','bâche'],['gato','gajo','chat','quartier (d’orange)'],['mago','majo','magicien','sympa'],['pollo','polo','poulet','pôle'],['queso','quiso','fromage','il a voulu']];
+function pVocales(p){p.innerHTML=`<div class="gram">
+ <div class="box"><h3>Écrire comme on prononce</h3><p>En espagnol, chaque lettre se prononce et garde presque toujours le même son. Seules quelques lettres changent selon la voyelle qui suit (c, g, r). Appuie sur les mots pour les écouter.</p></div>
+ <div class="box"><h3>Les cinq voyelles : a, e, i, o, u</h3><p>Elles se prononcent toujours clairement et ne changent jamais de son.</p><ul>
+ <li><b>u</b> = « ou » : ${chips('Lucas, luna, música')}</li>
+ <li><b>e</b> = [e], jamais muet, même à la fin : ${chips('clase, noche, Jorge')}</li>
+ <li><b>an, en, in, on, un</b> ne sont jamais nasales : ${chips('antes, Enrique, cinco, un')}</li>
+ <li>Deux voyelles se prononcent toutes les deux : ${chips('autobús, Europa, aire, oigo')}</li></ul></div>
+ </div>`}
+function pCZGJ(p){p.innerHTML=`<div class="gram wide">
+ <div class="box"><h3>C, QU, K, Z : [k] et [θ]</h3>${tbl(['Son','Écriture','Exemples'],[['[k] comme « café »','ca, co, cu · que, qui · k',chips('casa, cosa, cubo, queso, quinto, kilo')],['[θ] en Espagne / [s] en Amérique latine','za, zo, zu · ce, ci',chips('zapato, zoológico, azúcar, cena, cine, Lucía')]])}
+ ${ojo('Dans <i>que, qui</i>, le u ne se prononce pas : <i>queso</i> = [keso]. Le [θ] se fait la langue entre les dents, comme le « th » anglais de <i>think</i>. En Amérique latine, aux Canaries et dans une partie de l’Andalousie, on dit [s] (le <i>seseo</i>) : les deux sont corrects.')}
+ ${plus('z ou c ?','<p>z devant a, o, u ; c devant e, i : <i>lápiz → lápices, vez → veces, feliz → felices</i>.</p>')}</div>
+ <div class="box"><h3>G, GU, GÜ, J : [g] et [x]</h3>${tbl(['Son','Écriture','Exemples'],[['[g] doux comme « gare »','ga, go, gu · gue, gui',chips('gato, goma, Gustavo, guerra, guitarra, Miguel')],['[x] fort (la jota), raclé dans la gorge','ja, je, ji, jo, ju · ge, gi',chips('jamón, jefe, jirafa, Julio, gente, gigante')]])}
+ ${ojo('Dans <i>gue, gui</i>, le u ne se prononce pas : <i>guerra</i> = [gera]. Pour l’entendre, on ajoute un tréma : '+chips('pingüino, vergüenza, bilingüe'))}
+ ${plus('je ou ge ?','<p>je/ji et ge/gi se prononcent pareil : il faut apprendre l’orthographe. Repères : les noms en -aje prennent j (<i>el viaje</i>) ; les verbes en -ger, -gir prennent g (<i>coger, elegir</i>) mais <i>cojo, elijo</i>. Dans <i>México</i> et <i>Texas</i>, le x se prononce [x].</p>')}</div>
+ </div>`}
+function pR(p){p.innerHTML=`<div class="gram wide">
+ <div class="box"><h3>R doux et R fort</h3>${tbl(['Son','Quand ?','Exemples'],[['[ɾ] doux, un seul battement','entre deux voyelles · après une consonne de la même syllabe · en fin de syllabe',chips('pero, hora, Clara, tres, Pedro, verde, amar')],['[r] fort, roulé','rr entre deux voyelles · r en début de mot · r après n, l, s',chips('perro, tierra, Rosa, Ramón, Enrique, alrededor')]])}
+ ${ojo('Le r espagnol se fait avec la pointe de la langue derrière les dents du haut, jamais dans la gorge comme en français. Le sens peut changer : '+chips('pero, perro, caro, carro')+' rr ne s’écrit jamais en début de mot ni après une consonne : <i>Rosa, Enrique</i>.')}</div>
+ </div>`}
+function pOtras(p){p.innerHTML=`<div class="box">${tbl(['Lettre','Prononciation','Exemples'],[['b / v','Le même son [b]. Le [v] français n’existe pas.',chips('vaca, vino, Valencia, bueno, Bilbao')],['h','Muette, ne se prononce jamais.',chips('hola, hablar, hora, hijo')],['ch','[tʃ], comme « tch ».',chips('chico, chaqueta, mucho, noche')],['ll / y','Le même son presque partout (yeísmo), proche du « y » de yaourt.',chips('ella, lluvia, llave, yo, playa')],['y seule ou finale','Voyelle [i].',chips('hoy, muy, rey')],['ñ','[ɲ], comme « gn » dans montagne.',chips('niño, España, mañana')],['s','Toujours [s] sifflant, jamais [z].',chips('casa, rosa, mesa, música')],['x','[ks].',chips('examen, taxi, éxito')],['d final','Très faible, presque muet.',chips('Madrid, usted, verdad')],['w','Mots étrangers, [w] ou [gw].',chips('web, wifi, sándwich')]])}
+ ${plus('b ou v ?','<p>Comme b et v sonnent pareil, il faut apprendre l’orthographe. Repères : toujours <b>mb</b>, <b>mp</b> (<i>también, hombre, campo</i>) ; toujours <b>nv</b> (<i>enviar, invierno</i>) ; l’imparfait en -aba (<i>cantaba</i>) ; b devant une consonne (<i>hablar, nombre</i>).</p>')}</div>`}
+function pResumen(p){p.innerHTML=`<div class="box"><h3>Du son à la lettre</h3>${tbl(['Son','+ a','+ e','+ i','+ o','+ u'],[['[k]','ca','que','qui','co','cu'],['[g]','ga','gue','gui','go','gu'],['[gw]','gua','güe','güi','guo','—'],['[x]','ja','je, ge','ji, gi','jo','ju'],['[θ] / [s]','za','ce','ci','zo','zu']])}</div>
+ <div class="box"><h3>¿Quieres oír una frase?</h3><form class="row" id="pf" autocomplete="off"><input type="text" id="pw" aria-label="Mot ou phrase en espagnol" placeholder="Écris un mot ou une phrase en espagnol"><button class="btn">Écouter</button></form><p class="hint">Écoute, répète à voix haute, puis réécoute pour comparer.</p></div>`;
+ $('#pf').addEventListener('submit',e=>{e.preventDefault();const v=$('#pw').value.trim();if(v)say(v,.8)})}
+function pJuego(p){p.innerHTML=canSpeak?'':'<p class="box hint">Ton navigateur ne peut pas lire le son. Essaie avec Chrome, Edge ou Safari.</p>';
+ mini(p,'pares','Écoute le mot et choisis ce que tu entends. Tu peux réécouter avec le haut-parleur. (Pour <i>casa / caza</i>, la voix utilise la prononciation d’Espagne.)',PARES.map(([a,b,fa,fb])=>{const r=Math.random()<.5;const [w,o,fw]=r?[a,b,fa]:[b,a,fb];return {q:'¿Qué palabra oyes?',o:[w,o],say:w,why:w+' = '+fw+'.'}}),10)}
+function pronunciacion(){page('Pronunciación','Les lettres et les sons de l’espagnol. Appuie sur chaque mot pour l’écouter, puis répète.',[['abc','El abecedario',abc],['vow','Las vocales',pVocales],['czg','C, Z, G, J',pCZGJ],['r','R y RR',pR],['otr','Otras letras',pOtras],['res','Resumen',pResumen],['jue','Escucha y elige',pJuego]])}
+
+// ---------- VOCABULARIO ----------
+function vocabulario(){
+ const all=TEMAS.flatMap(t=>t.cats.flatMap(c=>c.w.map(w=>({es:w[0],fr:w[1],cat:c.k,t:t.n}))));
+ app.innerHTML=`<section class="thead"><div class="wrap"><h1>Vocabulario</h1><p>Tous les mots des thèmes, avec le son. Cherche un mot en espagnol ou en français.</p></div></section>
+ <div class="wrap"><div class="panel"><div class="box row">
+  <label class="row" style="flex:1 1 260px"><span class="hint">Chercher</span><input type="text" id="vq" placeholder="hola, cahier, España…" autocomplete="off"></label>
+  <label class="row"><span class="hint">Thème</span><select id="vt"><option value="">Tous</option>${TEMAS.map(t=>`<option value="${t.n}">Tema ${t.n}</option>`).join('')}</select></label>
+  <label class="row"><span class="hint">Se tester</span><select id="vh"><option value="">Tout afficher</option><option value="hidefr">Cacher le français</option><option value="hidees">Cacher l’espagnol</option></select></label>
+ </div><p class="hint" id="vn" aria-live="polite"></p><div id="vl"></div>
+ <p class="hint">Pour jouer avec ces mots, va dans un thème, onglet « Juegos ».</p></div></div>`;
+ const draw=()=>{const q=flat($('#vq').value),t=$('#vt').value;
+  const ws=all.filter(w=>(!t||w.t===t)&&(!q||flat(w.es).includes(q)||flat(w.fr).includes(q)));
+  $('#vn').textContent=ws.length+(ws.length>1?' mots':' mot');$('#vl').className=$('#vh').value;
+  const groups=[];ws.forEach(w=>{const k='Tema '+w.t+' · '+w.cat;let g=groups.find(x=>x.k===k);if(!g)groups.push(g={k,w:[]});g.w.push(w)});
+  $('#vl').innerHTML=groups.map(g=>`<div class="box"><h3>${esc(g.k)}</h3><div class="voc">${g.w.map(w=>`<div class="w" tabindex="0">${speakBtn(w.es)}<div><b>${esc(w.es)}</b><span>${esc(w.fr)}</span></div></div>`).join('')}</div></div>`).join('')||'<p class="box">Aucun mot trouvé.</p>';
+  bindSay($('#vl'))};
+ $('#vq').addEventListener('input',draw);$('#vt').addEventListener('change',draw);$('#vh').addEventListener('change',draw);draw();
+}
+const PAGES={gramatica,pronunciacion,vocabulario};
+
 // ============ routeur ============
 function route(){
- const h=location.hash.slice(1)||'inicio';const t=TEMAS.find(x=>x.id===h);
+ const h=location.hash.slice(1)||'inicio';const t=TEMAS.find(x=>x.id===h);const pg=PAGES[h];
  if(h!==state.route){state.tab='voc';state.game=null}
- state.route=t?h:'inicio';
+ state.route=(t||pg)?h:'inicio';
  document.querySelectorAll('nav.main a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+state.route?'page':'false'));
- if(t)tema(t);else{home();bindFrase()}
+ if(t)tema(t);else if(pg)pg();else{home();bindFrase()}
  window.scrollTo(0,0);
 }
 function snap(){}
