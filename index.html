@@ -119,6 +119,13 @@ th{font-size:15px;color:var(--soft)}
 .paises span{background:#f6c600;color:#1d1a14;border-radius:999px;padding:6px 12px;font-weight:800;font-size:15px}
 .fuente{color:var(--soft);font-size:14px;margin-top:14px}
 @media(max-width:600px){.frase .wrap{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dd{position:relative}
+.dd>button{background:transparent;border:0;color:#fff;padding:10px 14px;border-radius:999px;font-weight:800;min-height:44px}
+.dd>button.cur{background:var(--sun);color:#1d1a14}
+.ddm{position:absolute;right:0;top:calc(100% + 6px);background:#1d1a14;border:2px solid #4a4130;border-radius:14px;padding:6px;min-width:230px;z-index:20;display:flex;flex-direction:column;gap:2px}
+.ddm[hidden]{display:none}
+@media(max-width:600px){.ddm{right:auto;left:0}.dd>button{padding:6px 10px;font-size:15px;min-height:40px}}
+.ddm a{border-radius:10px!important;white-space:nowrap}
 /* outils */
 .chips{display:inline-flex;flex-wrap:wrap;gap:6px;vertical-align:middle}
 .chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:3px 11px;min-height:34px;font-weight:700;font-style:italic}
@@ -141,7 +148,7 @@ footer .wrap{padding-block:20px}
 <header class="top"><div class="wrap">
   <a class="logo" href="#inicio">Mon prof <span>d’espagnol</span></a>
   <nav class="main" aria-label="Menu">
-    <a href="#inicio">Accueil</a><a href="#gramatica">Gramática</a><a href="#pronunciacion">Pronunciación</a><a href="#vocabulario">Vocabulario</a><a href="#tema-0">Tema 0</a><a href="#tema-1">Tema 1</a>
+    <a href="#inicio">Accueil</a><a href="#gramatica">Gramática</a><a href="#pronunciacion">Pronunciación</a><a href="#vocabulario">Vocabulario</a><div class="dd"><button type="button" id="ddb" aria-expanded="false" aria-controls="ddm">Temas <span aria-hidden="true">▾</span></button><div class="ddm" id="ddm" hidden><a href="#tema-0">Tema 0 · ¡Bienvenidos!</a><a href="#tema-1">Tema 1 · ¿Quién eres?</a></div></div>
   </nav>
 </div></header>
 
@@ -660,11 +667,18 @@ function vocabulario(){
 const PAGES={gramatica,pronunciacion,vocabulario};
 
 // ============ routeur ============
+const ddb=$('#ddb'),ddm=$('#ddm');
+const ddSet=o=>{ddm.hidden=!o;ddb.setAttribute('aria-expanded',o)};
+ddb.addEventListener('click',e=>{e.stopPropagation();ddSet(ddm.hidden)});
+document.addEventListener('click',e=>{if(!e.target.closest('.dd'))ddSet(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ddm.hidden){ddSet(false);ddb.focus()}});
+ddm.addEventListener('click',e=>{if(e.target.closest('a'))ddSet(false)});
+
 function route(){
  const h=location.hash.slice(1)||'inicio';const t=TEMAS.find(x=>x.id===h);const pg=PAGES[h];
  if(h!==state.route){state.tab='voc';state.game=null}
  state.route=(t||pg)?h:'inicio';
- document.querySelectorAll('nav.main a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+state.route?'page':'false'));
+ document.querySelectorAll('nav.main a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+state.route?'page':'false'));ddb.classList.toggle('cur',!!t);
  if(t)tema(t);else if(pg)pg();else{home();bindFrase()}
  window.scrollTo(0,0);
 }
