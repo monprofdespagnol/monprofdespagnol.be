@@ -147,6 +147,10 @@ footer{background:#1d1a14;color:#e9dfc4;font-size:15px}
 footer .wrap{padding-block:20px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:600px){table{font-size:14px}}
+.can{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line,#eee);flex-wrap:wrap}
+.faces{display:flex;gap:6px}.face{font-size:26px;background:#fff;border:2px solid #eee;border-radius:12px;padding:4px 8px;cursor:pointer;opacity:.55}.face[aria-pressed="true"]{opacity:1;border-color:var(--orD,#c2410c);background:#fff7e0}
+#print{display:none}
+@media print{body>*:not(#print){display:none!important}#print{display:block;font:11pt/1.35 Nunito,Arial,sans-serif;color:#000}#print h1{font-size:18pt;margin:0}#print h2{font-size:12pt;margin:14px 0 4px;break-after:avoid}#print table{width:100%;border-collapse:collapse}#print td{border:1px solid #999;padding:3px 6px;width:50%}#print tr{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -362,6 +366,7 @@ const T8 = {
 </div>`,
  quiz:{name:'Le pretérito perfecto',items:[["Hoy ___ pronto. (levantarse, yo)", "me he levantado", ["me he levantado", "me he levantada", "he me levantado"]], ["¿Qué ___ este fin de semana? (hacer, tú)", "has hecho", ["has hecho", "has hacido", "eres hecho"]], ["Esta mañana ___ al instituto en bici. (ir, nosotros)", "hemos ido", ["hemos ido", "somos idos", "hemos iddo"]], ["Mis padres ___ un perro. (adoptar)", "han adoptado", ["han adoptado", "han adoptido", "son adoptados"]], ["¿Alguna vez ___ en México? (estar, vosotros)", "habéis estado", ["habéis estado", "habéis sido", "estáis estado"]], ["Todavía no ___ los deberes. (hacer, yo)", "he hecho", ["he hecho", "he hacido", "he echo"]], ["Mi hermano ___ el móvil. (romper)", "ha roto", ["ha roto", "ha rompido"]], ["Nunca ___ una película de terror. (ver, yo)", "he visto", ["he visto", "he veído", "he vido"]], ["Ana ___ un correo a su profesora. (escribir)", "ha escrito", ["ha escrito", "ha escribido", "ha escrita"]], ["¿Quién ___ la ventana? (abrir)", "ha abierto", ["ha abierto", "ha abrido", "ha abrito"]], ["¿___ el libro? (leer, tú)", "Has leído", ["Has leído", "Has leido", "Has lido"]], ["¿Dónde ___ las llaves? (poner, tú)", "has puesto", ["has puesto", "has ponido", "has ponedo"]], ["No he visto a ___.", "nadie", ["nadie", "nada", "alguien"]], ["¿Has terminado ___? — Sí.", "ya", ["ya", "todavía no", "nunca"]], ["¿___ a alguien de Perú?", "Conoces", ["Conoces", "Sabes", "Conozes"]], ["¿___ tocar algún instrumento?", "Sabes", ["Sabes", "Conoces", "Sabe"]]],opts:[]}
 };
+const CAN={"0": ["saluer et dire au revoir", "me présenter : mon nom, mon âge", "nommer les objets de la classe", "compter de 0 à 20", "épeler mon nom avec l’alphabet espagnol"], "1": ["compter jusqu’à 111", "dire d’où je viens et ma nationalité", "donner mes informations personnelles (adresse, téléphone, e-mail)", "conjuguer les verbes réguliers en -ar, -er, -ir au présent"], "2": ["décrire mon logement et ses pièces", "nommer les meubles et les couleurs", "dire où se trouvent les choses avec estar", "choisir entre hay et está", "décrire mon quartier"], "3": ["présenter ma famille", "décrire le physique et le caractère d’une personne", "nommer les vêtements", "utiliser les possessifs et les démonstratifs"], "4": ["nommer les moyens de transport", "réserver une chambre d’hôtel", "demander et expliquer un chemin en ville", "utiliser ir, poder, preferir et querer", "choisir entre a et en"], "5": ["dire l’heure", "raconter ma journée et ma routine", "parler des repas", "dire à quelle fréquence je fais quelque chose", "conjuguer les verbes pronominaux et irréguliers"], "6": ["parler de mes loisirs", "exprimer mes goûts avec gustar et encantar", "dire où j’ai mal avec doler", "dire ce que je suis en train de faire (estar + gérondif)", "parler de mes projets (ir a + infinitif)"], "7.1": ["parler de mes loisirs et dire à quelle fréquence", "exprimer mes goûts et réagir (a mí también, a mí tampoco)", "conjuguer le présent régulier et irrégulier", "définir un objet ou un lieu avec que et donde", "expliquer pourquoi avec para et porque"], "7.2": ["décrire une personne, un objet ou une ville avec ser", "situer et dire comment je me sens avec estar", "choisir entre hay et está", "comprendre les adjectifs qui changent de sens", "comparer avec más… que, menos… que, tan… como"], "8": ["raconter ce que j’ai fait aujourd’hui ou cette semaine", "former le pretérito perfecto et les participes irréguliers", "parler de mes expériences (¿alguna vez…?)", "utiliser ya et todavía no", "utiliser nadie, nada et nunca", "réagir et donner mon avis (¡Qué bien! Me ha encantado)"]};
 const TEMAS=[T0,T1,T2,T3,T4,T5,T6,T7,T72,T8];
 const PR=['yo','tú','él / ella / usted','nosotros / nosotras','vosotros / vosotras','ellos / ellas / ustedes'];
 const CONJ={
@@ -501,9 +506,51 @@ const FRASES=[['Poco a poco se va lejos.','Petit à petit, on va loin.'],['Quere
 let fi=Math.floor(Math.random()*FRASES.length);
 function frase(){const e=$('#fes');if(!e)return;const [es,fr]=FRASES[fi];e.textContent=es;$('#ffr').textContent=fr;const b=$('#fsay');if(b){b.dataset.say=es;b.setAttribute('aria-label','Écouter : '+es)}}
 function bindFrase(){frase();const n=$('#fnext');if(n)n.addEventListener('click',()=>{fi=(fi+1)%FRASES.length;frase()});const b=$('#fsay');if(b)b.addEventListener('click',()=>say(b.dataset.say))}
+
+function bilan(t,p){
+ const items=CAN[t.n]||[];const k='can/'+t.id;const sv=store.get(k)||{};
+ const F=[['😀','bien'],['🙂','à revoir'],['😐','pas encore']];
+ p.innerHTML=`<div class="box"><h3>Je peux…</h3><p class="hint">Pour chaque point, choisis ton smiley. Sois honnête : c’est pour toi ! Tes réponses restent sur ton appareil.</p>
+ <div class="canlist">${items.map((it,i)=>`<div class="can"><span>${esc(it)}</span><span class="faces">${F.map((f,j)=>`<button class="face" data-i="${i}" data-j="${j}" aria-pressed="${sv[i]===j}" aria-label="${f[1]}" title="${f[1]}">${f[0]}</button>`).join('')}</span></div>`).join('')}</div>
+ <p id="canmsg" class="hint" style="margin-top:12px"></p></div>`;
+ const msg=()=>{const v=Object.values(store.get(k)||{});const todo=v.filter(x=>x>0).length;
+  $('#canmsg').textContent=v.length<items.length?'':todo?`Il te reste ${todo} point${todo>1?'s':''} à revoir : relis la grammaire et rejoue aux jeux.`:'¡Enhorabuena! Tu maîtrises ce thème.'};
+ p.querySelectorAll('.face').forEach(b=>b.addEventListener('click',()=>{const o=store.get(k)||{};o[b.dataset.i]=+b.dataset.j;store.set(k,o);
+  p.querySelectorAll(`.face[data-i="${b.dataset.i}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));msg()}));
+ msg();
+}
+function fiche(t){
+ let d=$('#print');if(!d){d=document.createElement('div');d.id='print';document.body.appendChild(d)}
+ d.innerHTML=`<h1>Tema ${esc(t.n)} · ${esc(t.title)}</h1><p>Vocabulaire · monprofdespagnol.be</p>`+t.cats.map(c=>`<h2>${esc(c.k)} · ${esc(c.fr)}</h2><table>${c.w.map(w=>`<tr><td>${esc(w[0])}</td><td>${esc(w[1])}</td></tr>`).join('')}</table>`).join('');
+ window.print();
+}
+function reto(t){
+ const st=$('#stage');
+ st.innerHTML=`<p>Conjugue un maximum de verbes au présent en <b>60 secondes</b>. Verbes : ${esc(t.verbs.join(', '))}.</p><button class="btn or" id="go">¡Vamos!</button><p class="hint">Record : ${store.get('reto/'+t.id)||0} bonnes réponses.</p>`;
+ $('#go').addEventListener('click',()=>{
+  let ok=0,left=60,q;const end=Date.now()+60000;
+  st.innerHTML=`<div class="row" style="justify-content:space-between"><b id="clk" style="font-size:24px">60 s</b><span class="hint">Bonnes réponses : <b id="sc">0</b></span></div><div class="bar"><i id="tb" style="width:100%"></i></div>
+  <p class="hint" id="rv"></p><p class="q" id="rp"></p><form class="row" id="rf" autocomplete="off"><input type="text" id="ra" autocapitalize="off" spellcheck="false" aria-label="Ta réponse"><button class="btn">OK</button></form>
+  <div class="row" style="margin-top:8px">${'áéíóúñ'.split('').map(c=>`<button type="button" class="btn ghost" data-ch="${c}" style="min-width:44px">${c}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
+  const inp=$('#ra');
+  st.querySelectorAll('[data-ch]').forEach(b=>b.addEventListener('click',()=>{inp.setRangeText(b.dataset.ch,inp.selectionStart,inp.selectionEnd,'end');inp.focus()}));
+  const nq=()=>{const v=t.verbs[Math.floor(Math.random()*t.verbs.length)],i=Math.floor(Math.random()*6);q={v,i};$('#rv').textContent=v+' ('+VFR[v]+')';$('#rp').textContent=PR[i]+' …';inp.value='';inp.focus()};
+  const finish=()=>{clearInterval(tm);if(!st.isConnected)return;const rec=store.get('reto/'+t.id)||0;if(ok>rec)store.set('reto/'+t.id,ok);
+   const s=ok>=15?3:ok>=10?2:ok>=5?1:0;saveBest(t.id,'reto',s);
+   st.innerHTML=`<div class="done-msg"><div class="big">${ok}</div><p>bonnes réponses en 60 secondes${ok>rec?' · nouveau record !':''}</p><p class="stars" style="font-size:28px">${starTxt(s)}</p><p class="hint">5 = ★ · 10 = ★★ · 15 = ★★★</p><button class="btn or" id="again">Rejouer</button></div>`;
+   $('#again').addEventListener('click',()=>reto(t));const c=document.querySelector('[data-g="reto"] .stars');if(c)c.textContent=starTxt(best(t.id,'reto'))};
+  const tm=setInterval(()=>{if(!st.isConnected){clearInterval(tm);return}left=Math.max(0,Math.ceil((end-Date.now())/1000));$('#clk').textContent=left+' s';$('#tb').style.width=(left/60*100)+'%';if(left<=0)finish()},250);
+  $('#rf').addEventListener('submit',e=>{e.preventDefault();if(!inp.value.trim())return;const a=CONJ[q.v][q.i],fb=$('#fb');
+   if(norm(inp.value)===norm(a)){ok++;$('#sc').textContent=ok;fb.className='fb good';fb.textContent='¡Correcto!'}else{fb.className='fb bad';fb.textContent=PR[q.i]+' '+a}
+   nq()});
+  nq();
+ });
+}
+
 function gamesOf(t){
  const g=[{id:'quiz',name:'Quiz',d:'Choisis la bonne traduction.'},{id:'mem',name:'Memory',d:'Retrouve les paires espagnol – français.'},{id:'dict',name:'Dictée',d:'Écoute et écris le mot.'},{id:'num',name:'Los números',d:`Écoute et écris le nombre (${t.numMin} à ${t.numMax}).`},{id:'conj',name:'Conjugue',d:t.verbs.slice(0,3).join(', ')+(t.verbs.length>3?'...':'')}];
  if(!t.numMax)g.splice(g.findIndex(x=>x.id==='num'),1);
+ g.splice(g.findIndex(x=>x.id==='conj')+1,0,{id:'reto',name:'Contre la montre',d:'Conjugue un maximum en 60 secondes.'});
  if(t.quiz)g.push({id:'q2',name:t.quiz.name,d:'Choisis la bonne réponse.'});
  if(t.nations)g.push({id:'nac',name:'Nacionalidades',d:'Pays → nationalité (él / ella).'});
  return g;
@@ -512,11 +559,11 @@ function gamesOf(t){
 function tema(t){
  app.innerHTML=`<section class="thead"><div class="wrap">${t.lab?`<p style="font-weight:800;margin:0 0 4px">${t.lab}</p>`:''}<h1>Tema ${t.n} · ${esc(t.title)}</h1><p>${esc(t.sub)}</p></div></section>
  <div class="wrap"><div class="tabs" role="tablist">
-  ${[['voc','Vocabulario'],['jue','Juegos'],['gra','Gramática']].concat(t.n==='0'?[['abc','El abecedario']]:[]).map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${state.tab===k}">${l}</button>`).join('')}
+  ${[['voc','Vocabulario'],['jue','Juegos'],['gra','Gramática']].concat(t.n==='0'?[['abc','El abecedario']]:[]).concat(CAN[t.n]?[['can','Je peux…']]:[]).map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${state.tab===k}">${l}</button>`).join('')}
  </div><div class="panel" id="panel"></div></div>`;
  app.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{state.tab=b.dataset.tab;state.game=null;tema(t);snap()}));
  const p=$('#panel');
- if(state.tab==='voc')vocab(t,p);else if(state.tab==='jue')juegos(t,p);else if(state.tab==='gra')gram(t,p);else abc(p);
+ if(state.tab==='voc')vocab(t,p);else if(state.tab==='jue')juegos(t,p);else if(state.tab==='gra')gram(t,p);else if(state.tab==='can')bilan(t,p);else abc(p);
 }
 
 function speakBtn(text){return canSpeak?`<button class="say" data-say="${esc(text)}" aria-label="Écouter : ${esc(text)}">${SPK}</button>`:''}
@@ -525,13 +572,14 @@ function bindSay(root){root.querySelectorAll('[data-say]').forEach(b=>b.addEvent
 function vocab(t,p){
  p.innerHTML=`<div class="box row"><label class="row"><span class="hint">Catégorie</span><select id="cat"><option value="">Tout</option>${t.cats.map((c,i)=>`<option value="${i}">${esc(c.k)}</option>`).join('')}</select></label>
  <label class="row"><span class="hint">Se tester</span><select id="hide"><option value="">Tout afficher</option><option value="hidefr">Cacher le français</option><option value="hidees">Cacher l’espagnol</option></select></label>
- <span class="hint">Astuce : cache une colonne, dis le mot, puis passe le doigt dessus pour vérifier.</span></div><div id="vlist"></div>`;
+ <span class="hint">Astuce : cache une colonne, dis le mot, puis passe le doigt dessus pour vérifier.</span><button class="btn ghost" id="prt">🖨 Fiche à imprimer</button></div><div id="vlist"></div>`;
  const draw=()=>{const ci=$('#cat').value;const cs=ci===''?t.cats:[t.cats[ci]];
   $('#vlist').className=$('#hide').value;
   $('#vlist').innerHTML=cs.map(c=>`<div class="box"><h3>${esc(c.k)} <span class="hint" style="font-family:Nunito">· ${esc(c.fr)}</span></h3><div class="voc">${c.w.map(w=>`<div class="w" tabindex="0">${speakBtn(w[0])}<div><b>${esc(w[0])}</b><span>${esc(w[1])}</span></div></div>`).join('')}</div></div>`).join('')
   + (t.n>'1'?'':t.n==='0'?`<div class="box"><h3>Los números del 0 al 20</h3><div class="voc">${Array.from({length:21},(_,i)=>`<div class="w">${speakBtn(num(i))}<div><b>${i} · ${num(i)}</b></div></div>`).join('')}</div></div>`:
      `<div class="box"><h3>Los números del 21 al 111</h3><p class="hint">De 16 à 29 : un seul mot (veintiuno, veintidós). À partir de 31 : trois mots avec y (treinta y uno). 100 = cien, 101 = ciento uno.</p><div class="voc">${[21,22,23,26,30,31,40,45,50,60,70,80,90,99,100,101,110,111].map(i=>`<div class="w">${speakBtn(num(i))}<div><b>${i} · ${num(i)}</b></div></div>`).join('')}</div></div>`);
   bindSay($('#vlist'))};
+ $('#prt').addEventListener('click',()=>fiche(t));
  $('#cat').addEventListener('change',draw);$('#hide').addEventListener('change',draw);draw();
 }
 
@@ -627,6 +675,7 @@ function start(t,gid){
    typed(box,String(q),done,next,()=>{$('#fb').textContent+=' · '+q+' = '+num(q)});
   });
  }
+ if(gid==='reto'){reto(t);return}
  if(gid==='conj'){
   const qs=shuf(t.verbs.flatMap(v=>PR.map((p,i)=>({v,i})))).slice(0,10);
   run(t,gid,qs,(q,box,done,next)=>{
