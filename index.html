@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mon prof d'espagnol</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d1a14">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Mon prof">
 <meta name="claude:search" content="Mon prof d’espagnol : site d'apprentissage de l'espagnol pour élèves francophones débutants, thèmes 0 (¡Bienvenidos!) et 1 (¿Quién eres?). On y révise le vocabulaire avec des cartes et la prononciation, on joue à des quiz, à un memory, à des dictées, aux nombres et à la conjugaison. Look jaune et orange aux silhouettes espagnoles, sans compte ni données personnelles.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
@@ -159,6 +163,11 @@ footer .wrap{padding-block:20px}
 .cert{margin-top:18px;border-top:1px dashed #ddd;padding-top:14px;text-align:left}
 .certcard{border:3px solid var(--orD,#c2410c);border-radius:16px;padding:14px 18px;background:#fffbea;margin:10px 0;text-align:center}
 .certh{font:800 18px Archivo,sans-serif;color:var(--orD,#c2410c)}.certc{font:800 20px monospace;letter-spacing:2px}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;padding-top:18px}
+.rev{font:800 12px Nunito,sans-serif;background:var(--sun);color:#1d1a14;border-radius:99px;padding:2px 8px;vertical-align:middle}
+.tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px;margin:16px 0;text-align:left}.tres a{text-decoration:none;padding:6px 10px;border-radius:10px;border:1px solid var(--line)}.tres a.ok{color:var(--ok)}.tres a.ko{color:var(--no)}
+.projb{background:none;border:1px solid #555;color:#fff;border-radius:10px;font-size:18px;padding:4px 10px;cursor:pointer;min-height:40px}.projb[aria-pressed="true"]{background:var(--sun);color:#1d1a14}
+html.proj #app{zoom:1.35}html.proj .q{font-size:44px!important}
 #print{display:none}
 @media print{body>*:not(#print){display:none!important}#print{display:block;font:11pt/1.35 Nunito,Arial,sans-serif;color:#000}#print h1{font-size:18pt;margin:0}#print h2{font-size:12pt;margin:14px 0 4px;break-after:avoid}#print table{width:100%;border-collapse:collapse}#print td{border:1px solid #999;padding:3px 6px;width:50%}#print tr{break-inside:avoid}}
 </style>
@@ -167,7 +176,7 @@ footer .wrap{padding-block:20px}
 <header class="top"><div class="wrap">
   <a class="logo" href="#inicio">Mon prof <span>d’espagnol</span></a>
   <nav class="main" aria-label="Menu">
-    <a href="#inicio">Accueil</a><a href="#gramatica">Gramática</a><a href="#pronunciacion">Pronunciación</a><a href="#vocabulario">Vocabulario</a><a href="#cultura">Cultura</a><div class="dd"><button type="button" id="ddb" aria-expanded="false" aria-controls="ddm">Temas <span aria-hidden="true">▾</span></button><div class="ddm" id="ddm" hidden></div></div>
+    <a href="#inicio">Accueil</a><a href="#gramatica">Gramática</a><a href="#pronunciacion">Pronunciación</a><a href="#vocabulario">Vocabulario</a><a href="#cultura">Cultura</a><button type="button" id="projb" class="projb" aria-pressed="false" title="Mode projecteur (texte plus grand pour la classe)" aria-label="Mode projecteur">📽</button><div class="dd"><button type="button" id="ddb" aria-expanded="false" aria-controls="ddm">Temas <span aria-hidden="true">▾</span></button><div class="ddm" id="ddm" hidden></div></div>
   </nav>
 </div></header>
 
@@ -480,7 +489,7 @@ const store={get(k){try{return JSON.parse(localStorage.getItem('vamos-'+k))}catc
 function stars(p){return p>=.9?3:p>=.7?2:p>=.5?1:0}
 function starTxt(n){return '★'.repeat(n)+'☆'.repeat(3-n)}
 function best(t,g){return (store.get('best')||{})[t+'/'+g]||0}
-function saveBest(t,g,s){const b=store.get('best')||{};if(s>(b[t+'/'+g]||0)){b[t+'/'+g]=s;store.set('best',b)}}
+function saveBest(t,g,s){markDay();const b=store.get('best')||{};if(s>(b[t+'/'+g]||0)){b[t+'/'+g]=s;store.set('best',b)}}
 const allWords=t=>t.cats.flatMap(c=>c.w.map(w=>({es:w[0],fr:w[1],cat:c.k})));
 
 // ============ pages ============
@@ -527,6 +536,7 @@ function home(){
   <div class="paises">${PAISES.map(([x,u,l])=>u?`<a href="${u}" target="_blank" rel="noopener">${x} <span class="lg">${l}</span></a>`:`<span>${x}</span>`).join('')}</div>
   <p class="fuente">Source : Instituto Cervantes, <a href="https://observatoriodelespanol.cervantes.org/documentos/Informe_El_Espanol_lengua_para_el_mundo_2026.pdf">El español: lengua para el mundo. Informe 2026</a>.</p>
  </div></section>
+ ${homeExtras()}
  <div class="wrap" style="padding-top:10px"><h2 style="margin:0">Pour progresser</h2></div>
  <div class="wrap"><div class="temas outils" style="padding-top:14px">
   <a class="tema" href="#gramatica"><div class="n">Aa</div><h3>Gramática y ortografía</h3><p style="margin:0">Le genre, le pluriel, la tilde et la ponctuation. Avec des exercices.</p></a>
@@ -535,7 +545,7 @@ function home(){
   <a class="tema" href="#cultura"><div class="n">ES</div><h3>Cultura</h3><p style="margin:0">Les langues, les régions, la famille royale, les fêtes et Noël en Espagne.</p></a>
  </div></div>
  <div class="wrap"><h2 style="margin:0">Choisis ton thème</h2></div>
- ${[[1,'1re année'],[2,'2e année']].map(([y,l])=>{const ts=TEMAS.filter(t=>(t.y||1)===y);return `<div class="wrap"><h3 class="anio">${l}</h3><div class="temas" style="padding-top:8px">${ts.length?ts.map(t=>`<a class="tema" href="#${t.id}"><div class="n">${t.n}</div>${t.lab?`<p class="hint" style="margin:0 0 .2em">${t.lab}</p>`:''}<h3>${esc(t.title)}</h3><p style="margin:0">${esc(t.sub)}</p><p class="stars" style="margin:.5em 0 0">${pct(t)}</p></a>`).join(''):'<div class="tema soon"><div class="n">7</div><h3>Bientôt…</h3><p style="margin:0">Les thèmes de 2e année arrivent.</p></div>'}</div></div>`}).join('')}
+ ${[[1,'1re année'],[2,'2e année']].map(([y,l])=>{const ts=TEMAS.filter(t=>(t.y||1)===y);return `<div class="wrap"><h3 class="anio">${l}</h3><div class="temas" style="padding-top:8px">${ts.length?ts.map(t=>`<a class="tema" href="#${t.id}"><div class="n">${t.n}${(store.get('test')?.weak||[]).includes(t.id)?' <span class="rev">à revoir</span>':''}</div>${t.lab?`<p class="hint" style="margin:0 0 .2em">${t.lab}</p>`:''}<h3>${esc(t.title)}</h3><p style="margin:0">${esc(t.sub)}</p><p class="stars" style="margin:.5em 0 0">${pct(t)}</p></a>`).join(''):'<div class="tema soon"><div class="n">7</div><h3>Bientôt…</h3><p style="margin:0">Les thèmes de 2e année arrivent.</p></div>'}</div></div>`}).join('')}
  <section class="info"><div class="wrap">
   <div><h3>Comment ça marche ?</h3>Dans chaque thème : le <b>vocabulaire</b> avec le son, des <b>jeux</b> et un résumé de <b>grammaire</b>.</div>
   <div><h3>Écoute</h3>Appuie sur le haut-parleur pour entendre le mot en espagnol. Monte le son de ton appareil.</div>
@@ -609,8 +619,8 @@ function certHTML(){return `<div class="cert" id="cert"><p class="hint">Un devoi
 function bindCert(t,gid,score){const f=$('#cf');if(!f)return;
  f.addEventListener('submit',e=>{e.preventDefault();const nm=$('#cn').value.trim().replace(/\|/g,' ');if(!nm)return;
   const d=new Date(),pad=n=>String(n).padStart(2,'0');const dt=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-  const g=(gamesOf(t).find(x=>x.id===gid)||{name:gid}).name;
-  const line=[nm,'Tema '+t.n,g,score,dt].join(' | ');const c=hcode(line);const full=line+' | '+c;
+  const g=((t.cats?gamesOf(t):[]).find(x=>x.id===gid)||{name:gid==='test'?'Test de niveau':gid}).name;
+  const line=[nm,t.n==='test'?'Test':'Tema '+t.n,g,score,dt].join(' | ');const c=hcode(line);const full=line+' | '+c;
   $('#cout').innerHTML=`<div class="certcard"><div class="certh">Certificat · Mon prof d’espagnol</div><p><b>${esc(nm)}</b></p><p>Tema ${esc(t.n)} · ${esc(t.title)}<br>${esc(g)} : <b>${esc(score)}</b></p><p class="hint">${dt}</p><p class="certc">Code : ${c}</p></div>
   <p class="hint">Fais une capture d’écran ou copie la ligne ci-dessous et envoie-la à ton professeur.</p><div class="row"><input type="text" readonly id="cl" value="${esc(full)}" style="flex:1 1 280px"><button class="btn ghost" id="cc" type="button">Copier</button></div>`;
   $('#cc').addEventListener('click',()=>{const i=$('#cl');i.select();(navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).then(()=>{$('#cc').textContent='Copié ✓'}).catch(()=>{document.execCommand('copy');$('#cc').textContent='Copié ✓'})});
@@ -623,6 +633,38 @@ function verifPage(){
   const c=parts.pop().toUpperCase();const ok=hcode(parts.join(' | '))===c;
   r.className='fb '+(ok?'good':'bad');r.textContent=ok?'✓ Certificat valide : '+parts.join(' · '):'✗ Code incorrect : le certificat a été modifié ou mal recopié.'});
 }
+
+function today(d=new Date()){const p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`}
+function markDay(){const ds=store.get('days')||[];const t=today();if(!ds.includes(t)){ds.push(t);store.set('days',ds.slice(-400))}}
+function streak(){const ds=new Set(store.get('days')||[]);let n=0;const d=new Date();if(!ds.has(today(d)))d.setDate(d.getDate()-1);while(ds.has(today(d))){n++;d.setDate(d.getDate()-1)}return {n,todayDone:ds.has(today())}}
+function wordOfDay(){const all=TEMAS.flatMap(t=>t.cats.flatMap(c=>c.w.filter(w=>w[0].length<30&&!/[|…]/.test(w[0])).map(w=>({es:w[0],fr:w[1],t}))));
+ const d=new Date();const k=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);return all[(k*7919)%all.length]}
+function homeExtras(){const w=wordOfDay(),s=streak(),tr=store.get('test');
+ return `<section class="extras"><div class="wrap"><div class="xgrid">
+  <div class="box"><p class="hint" style="margin:0">La palabra del día</p><div class="row" style="margin:.3em 0"><b style="font:800 28px Archivo,sans-serif">${esc(w.es)}</b>${speakBtn(w.es)}</div><p style="margin:0">${esc(w.fr)}</p><p class="hint" style="margin:.4em 0 0"><a href="#${w.t.id}">Tema ${w.t.n} · ${esc(w.t.title)}</a></p></div>
+  <div class="box"><p class="hint" style="margin:0">Ta série</p><div style="font:800 34px Archivo,sans-serif">🔥 ${s.n} jour${s.n>1?'s':''}</div><p style="margin:0">${s.n===0?'Termine un jeu aujourd’hui pour commencer ta série !':s.todayDone?'Bravo, tu t’es entraîné(e) aujourd’hui. ¡Hasta mañana!':'Joue aujourd’hui pour ne pas perdre ta série !'}</p></div>
+  <div class="box"><p class="hint" style="margin:0">Test de niveau</p><p style="margin:.3em 0">${tr?`Dernier test : <b>${tr.ok} / ${tr.tot}</b>. Conseil : commence par le <a href="#tema-${tr.rec}">tema ${esc(tr.recN)}</a>.`:'Où en es-tu ? Réponds à quelques questions et découvre par quel thème commencer.'}</p><a class="btn or" href="#test" style="text-decoration:none;display:inline-flex">${tr?'Refaire le test':'Faire le test'}</a></div>
+ </div></div></section>`}
+function testPage(){
+ const qs=[];TEMAS.forEach(t=>{
+  if(t.quiz){shuf(t.quiz.items).slice(0,2).forEach(q=>{const ans=q[2]?q[1]:q[1].toLowerCase();qs.push({t,p:q[0],ans,opts:shuf(q[2]?q[2]:t.quiz.opts),full:(q[0].includes('___')?q[0].replace('___',q[1]):q[1]).replace(/\s*\([^)]*\)/g,'')})})}
+  else{const W=allWords(t);shuf(W).slice(0,2).forEach(w=>{const wr=shuf(W.filter(x=>x.fr!==w.fr)).slice(0,3);qs.push({t,p:'Que veut dire « '+w.es+' » ?',ans:w.fr,opts:shuf([w.fr,...wr.map(x=>x.fr)]),full:w.es})})}});
+ app.innerHTML=`<section class="thead"><div class="wrap"><h1>Test de niveau</h1><p>${qs.length} questions, deux par thème, du plus facile au plus difficile. Réponds sans regarder tes notes : c’est pour savoir par où commencer.</p></div></section><div class="wrap"><div class="box stage" id="stage"></div></div>`;
+ const res={};let i=0,ok=0;const st=$('#stage');
+ const next=()=>{if(!st.isConnected)return;
+  if(i>=qs.length){const order=TEMAS.map(t=>({t,g:res[t.id]||0}));const weak=order.find(x=>x.g<2);const rec=weak?weak.t:TEMAS[TEMAS.length-1];
+   const R={ok,tot:qs.length,rec:rec.id.replace('tema-',''),recN:rec.n,weak:order.filter(x=>x.g<2).map(x=>x.t.id),date:today()};store.set('test',R);markDay();
+   st.innerHTML=`<div class="done-msg"><div class="big">${ok} / ${qs.length}</div><p>${weak?`Conseil : commence par le <b>tema ${esc(rec.n)} · ${esc(rec.title)}</b>.`:'¡Excelente! Tu connais déjà tous les thèmes. Révise ce que tu veux.'}</p><a class="btn or" href="#${rec.id}" style="text-decoration:none;display:inline-flex">Aller au tema ${esc(rec.n)}</a>
+    <div class="tres">${order.map(x=>`<a href="#${x.t.id}" class="${x.g===2?'ok':'ko'}">${x.g===2?'✓':'✗'} Tema ${esc(x.t.n)} · ${esc(x.t.title)}</a>`).join('')}</div>${certHTML()}</div>`;
+   bindCert({n:'test',title:'Test de niveau',id:'test'},'test',ok+' / '+qs.length);return}
+  const q=qs[i];
+  st.innerHTML=`<div class="row" style="justify-content:space-between"><span class="hint">Question ${i+1} / ${qs.length} · Tema ${esc(q.t.n)}</span><span class="hint">Bonnes réponses : ${ok}</span></div><div class="bar"><i style="width:${i/qs.length*100}%"></i></div><p class="q" style="font-size:26px">${esc(q.p)}</p><div class="opts">${q.opts.map(o=>`<button class="opt">${esc(o)}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
+  st.querySelectorAll('.opt').forEach((b,j)=>b.addEventListener('click',()=>{if(st.dataset.lock)return;st.dataset.lock=1;const g=q.opts[j]===q.ans;b.classList.add(g?'good':'bad');st.querySelectorAll('.opt')[q.opts.indexOf(q.ans)]?.classList.add('good');
+   if(g){ok++;res[q.t.id]=(res[q.t.id]||0)+1}const fb=$('#fb');fb.className='fb '+(g?'good':'bad');fb.textContent=(g?'¡Correcto! ':'')+q.full;
+   setTimeout(()=>{delete st.dataset.lock;i++;next()},g?1000:2000)}));
+ };next();
+}
+function toggleProj(){const on=document.documentElement.classList.toggle('proj');store.set('proj',on);const b=$('#projb');if(b)b.setAttribute('aria-pressed',on)}
 function gamesOf(t){
  const g=[{id:'quiz',name:'Quiz',d:'Choisis la bonne traduction.'},{id:'mem',name:'Memory',d:'Retrouve les paires espagnol – français.'},{id:'dict',name:'Dictée',d:'Écoute et écris le mot.'},{id:'num',name:'Los números',d:`Écoute et écris le nombre (${t.numMin} à ${t.numMax}).`},{id:'conj',name:'Conjugue',d:t.verbs.slice(0,3).join(', ')+(t.verbs.length>3?'...':'')}];
  if(!t.numMax)g.splice(g.findIndex(x=>x.id==='num'),1);
@@ -1064,7 +1106,7 @@ function route(){
  if(h!==state.route){state.tab='voc';state.game=null}
  state.route=(t||pg)?h:'inicio';
  document.querySelectorAll('nav.main a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+state.route?'page':'false'));ddb.classList.toggle('cur',!!t);
- if(h==='verif'){state.route='verif';verifPage()}else if(t)tema(t);else if(pg)pg();else{home();bindFrase()}
+ if(h==='verif'){state.route='verif';verifPage()}else if(h==='test'){state.route='test';testPage()}else if(t)tema(t);else if(pg)pg();else{home();bindFrase()}
  window.scrollTo(0,0);
 }
 function snap(){}
@@ -1072,6 +1114,8 @@ const h=window.claude?.hot;
 if(h){h.snapshot(()=>({tab:state.tab,game:state.game,route:state.route}))}
 const boot=d=>{if(d&&d.route&&d.route===(location.hash.slice(1)||'inicio')){state.route=d.route;state.tab=d.tab||'voc';state.game=d.game||null}route()};
 addEventListener('hashchange',route);
+if(store.get('proj'))toggleProj();document.getElementById('projb').addEventListener('click',toggleProj);
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(h&&h.ready)h.ready(boot);else boot(h?.data??{});
 }
 </script>
