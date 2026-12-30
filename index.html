@@ -149,6 +149,13 @@ footer .wrap{padding-block:20px}
 @media(max-width:600px){table{font-size:14px}}
 .can{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line,#eee);flex-wrap:wrap}
 .faces{display:flex;gap:6px}.face{font-size:26px;background:#fff;border:2px solid #eee;border-radius:12px;padding:4px 8px;cursor:pointer;opacity:.55}.face[aria-pressed="true"]{opacity:1;border-color:var(--orD,#c2410c);background:#fff7e0}
+.surp{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.surp i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{top:110%;transform:rotate(720deg) translateX(40px)}}
+.surpbox{position:relative;background:#fff;border-radius:24px;padding:28px 36px;text-align:center;max-width:90%;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.surpw{font:800 56px/1.1 Archivo,sans-serif;color:var(--orD,#c2410c)}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.surp i{display:none}.surpbox{animation:none}}
 #print{display:none}
 @media print{body>*:not(#print){display:none!important}#print{display:block;font:11pt/1.35 Nunito,Arial,sans-serif;color:#000}#print h1{font-size:18pt;margin:0}#print h2{font-size:12pt;margin:14px 0 4px;break-after:avoid}#print table{width:100%;border-collapse:collapse}#print td{border:1px solid #999;padding:3px 6px;width:50%}#print tr{break-inside:avoid}}
 </style>
@@ -515,9 +522,18 @@ function bilan(t,p){
  <p id="canmsg" class="hint" style="margin-top:12px"></p></div>`;
  const msg=()=>{const v=Object.values(store.get(k)||{});const todo=v.filter(x=>x>0).length;
   $('#canmsg').textContent=v.length<items.length?'':todo?`Il te reste ${todo} point${todo>1?'s':''} à revoir : relis la grammaire et rejoue aux jeux.`:'¡Enhorabuena! Tu maîtrises ce thème.'};
- p.querySelectorAll('.face').forEach(b=>b.addEventListener('click',()=>{const o=store.get(k)||{};o[b.dataset.i]=+b.dataset.j;store.set(k,o);
+ p.querySelectorAll('.face').forEach(b=>b.addEventListener('click',()=>{const o=store.get(k)||{};const was=Object.keys(o).length;o[b.dataset.i]=+b.dataset.j;store.set(k,o);
+  if(was<items.length&&Object.keys(o).length===items.length)surprise(Object.values(o).every(x=>x===0));
   p.querySelectorAll(`.face[data-i="${b.dataset.i}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));msg()}));
  msg();
+}
+function surprise(top){
+ const w=top?'¡Excelente!':'¡Bravo!',m=top?'Tu maîtrises tout le thème. ¡Enhorabuena!':'Tu as terminé ton bilan. Révise les points 🙂 et 😐, et tu y es !';
+ const d=document.createElement('div');d.className='surp';d.setAttribute('role','alert');
+ const C=['#f6c700','#e8541e','#c2410c','#1f4e79','#2e9e5b','#e91e63'];
+ d.innerHTML=Array.from({length:70},()=>`<i style="left:${Math.random()*100}%;background:${C[Math.floor(Math.random()*C.length)]};animation-delay:${Math.random()*.8}s;animation-duration:${1.8+Math.random()*1.6}s;transform:rotate(${Math.random()*360}deg)"></i>`).join('')+`<div class="surpbox"><div class="surpw">${w}</div><p>${m}</p><button class="btn or">¡Gracias!</button></div>`;
+ document.body.appendChild(d);say(w);
+ const close=()=>d.remove();d.querySelector('button').addEventListener('click',close);d.addEventListener('click',e=>{if(e.target===d)close()});setTimeout(()=>{if(d.isConnected)close()},9000);
 }
 function fiche(t){
  let d=$('#print');if(!d){d=document.createElement('div');d.id='print';document.body.appendChild(d)}
