@@ -190,7 +190,7 @@ html.proj #app{zoom:1.35}html.proj .q{font-size:44px!important}
 </div></footer>
 
 <script>
-{
+(function(){
 // ============ CONTENUS (repris des vocabulaires des séquences LM3 0 et 1) ============
 const T0 = {
  id:'tema-0', n:'0', title:'¡Bienvenidos!', sub:'Saluer, se présenter, la classe, les nombres de 0 à 20, l’alphabet.',
@@ -1234,7 +1234,7 @@ addEventListener('hashchange',route);
 if(store.get('proj'))toggleProj();document.getElementById('projb').addEventListener('click',toggleProj);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(h&&h.ready)h.ready(boot);else boot(h?.data??{});
-}
+})();
 </script>
 </body>
 </html>
