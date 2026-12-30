@@ -211,7 +211,7 @@ const CONJ={
  escribir:['escribo','escribes','escribe','escribimos','escribís','escriben']
 };
 const VFR={llamarse:'s’appeler',ser:'être',tener:'avoir',hablar:'parler',aprender:'apprendre',vivir:'habiter, vivre',estudiar:'étudier',trabajar:'travailler',comer:'manger',leer:'lire',escribir:'écrire'};
-const ABC=[['A','a'],['B','be'],['C','ce'],['D','de'],['E','e'],['F','efe'],['G','ge'],['H','hache'],['I','i'],['J','jota'],['K','ka'],['L','ele'],['M','eme'],['N','ene'],['Ñ','eñe'],['O','o'],['P','pe'],['Q','cu'],['R','erre'],['S','ese'],['T','te'],['U','u'],['V','uve'],['W','uve doble'],['X','equis'],['Y','ye'],['Z','zeta']];
+const ABC=[['A','a'],['B','be'],['C','ce'],['D','de'],['E','e'],['F','efe'],['G','ge'],['H','hache'],['I','i'],['J','jota'],['K','ka'],['L','ele'],['M','eme'],['N','ene'],['Ñ','eñe'],['O','o'],['P','pe'],['Q','cu'],['R','erre'],['S','ese'],['T','te'],['U','u'],['V','uve'],['W','uve doble'],['X','equis'],['Y','i griega'],['Z','zeta']];
 
 // nombres en lettres
 const U=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];
@@ -485,7 +485,7 @@ function gram(t,p){
 function abc(p){
  p.innerHTML=`<div class="box"><h3>El abecedario</h3><p class="hint">Appuie sur une lettre pour entendre son nom. Puis épelle ton prénom !</p>
  <div class="letters">${ABC.map(([l,n])=>`<button data-say="${n}" aria-label="${l} : ${n}">${l}</button>`).join('')}</div>
- <p id="lname" class="q" aria-live="polite"></p></div>
+ <p id="lname" class="q" aria-live="polite"></p><p class="hint">La Y s’appelle <i>i griega</i> ou <i>ye</i> : les deux noms sont corrects (la RAE recommande <i>ye</i> depuis 2010).</p></div>
  <div class="box"><h3>Épelle un mot</h3><form class="row" id="spf" autocomplete="off"><input type="text" id="spw" aria-label="Mot à épeler" placeholder="Écris un prénom ou un mot"><button class="btn">Épeler</button></form><p id="spo" class="hint" aria-live="polite"></p></div>`;
  p.querySelectorAll('[data-say]').forEach(b=>b.addEventListener('click',()=>{say(b.dataset.say);$('#lname').textContent=b.getAttribute('aria-label')}));
  $('#spf').addEventListener('submit',e=>{e.preventDefault();const w=$('#spw').value.toUpperCase().normalize('NFC');
