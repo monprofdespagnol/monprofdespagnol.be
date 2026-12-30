@@ -168,6 +168,7 @@ footer .wrap{padding-block:20px}
 .tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px;margin:16px 0;text-align:left}.tres a{text-decoration:none;padding:6px 10px;border-radius:10px;border:1px solid var(--line)}.tres a.ok{color:var(--ok)}.tres a.ko{color:var(--no)}
 .projb{background:none;border:1px solid #555;color:#fff;border-radius:10px;font-size:18px;padding:4px 10px;cursor:pointer;min-height:40px}.projb[aria-pressed="true"]{background:var(--sun);color:#1d1a14}
 html.proj #app{zoom:1.35}html.proj .q{font-size:44px!important}
+.lect{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0}.lect p{margin:0;font-size:19px}
 #print{display:none}
 @media print{body>*:not(#print){display:none!important}#print{display:block;font:11pt/1.35 Nunito,Arial,sans-serif;color:#000}#print h1{font-size:18pt;margin:0}#print h2{font-size:12pt;margin:14px 0 4px;break-after:avoid}#print table{width:100%;border-collapse:collapse}#print td{border:1px solid #999;padding:3px 6px;width:50%}#print tr{break-inside:avoid}}
 </style>
@@ -645,23 +646,50 @@ function homeExtras(){const w=wordOfDay(),s=streak(),tr=store.get('test');
   <div class="box"><p class="hint" style="margin:0">Ta série</p><div style="font:800 34px Archivo,sans-serif">🔥 ${s.n} jour${s.n>1?'s':''}</div><p style="margin:0">${s.n===0?'Termine un jeu aujourd’hui pour commencer ta série !':s.todayDone?'Bravo, tu t’es entraîné(e) aujourd’hui. ¡Hasta mañana!':'Joue aujourd’hui pour ne pas perdre ta série !'}</p></div>
   <div class="box"><p class="hint" style="margin:0">Test de niveau</p><p style="margin:.3em 0">${tr?`Dernier test : <b>${tr.ok} / ${tr.tot}</b>. Conseil : commence par le <a href="#tema-${tr.rec}">tema ${esc(tr.recN)}</a>.`:'Où en es-tu ? Réponds à quelques questions et découvre par quel thème commencer.'}</p><a class="btn or" href="#test" style="text-decoration:none;display:inline-flex">${tr?'Refaire le test':'Faire le test'}</a></div>
  </div></div></section>`}
+const LECT=[
+ {txt:'Hola, me llamo Lucía. Tengo catorce años y soy de Sevilla. Vivo con mis padres y mi hermano en un piso pequeño cerca del centro. Mi habitación es azul y tiene una cama, un escritorio y muchos libros. Mi hermano Pablo es alto y moreno; es muy simpático.',
+  q:[['Où habite Lucía ?','Dans un petit appartement près du centre.',['Dans un petit appartement près du centre.','Dans une grande maison à la campagne.','Chez sa grand-mère à Madrid.']],['Comment est Pablo ?','Grand, brun et très sympathique.',['Grand, brun et très sympathique.','Petit, blond et timide.','Grand, blond et sérieux.']]]},
+ {txt:'Todos los días me levanto a las siete. Desayuno un café con leche y voy al instituto en autobús. Por la tarde hago deporte: me encanta el baloncesto. Los fines de semana prefiero quedarme en casa y ver películas. ¡Este verano voy a viajar a México con mi familia!',
+  q:[['Comment va-t-il à l’école ?','En bus.',['En bus.','À pied.','À vélo.']],['Que va-t-il faire cet été ?','Voyager au Mexique avec sa famille.',['Voyager au Mexique avec sa famille.','Travailler dans un restaurant.','Jouer au basket tous les jours.']]]},
+ {txt:'Este año ha sido muy especial para mí: he cambiado de instituto y he conocido a gente nueva. Mi nuevo instituto es más grande que el anterior y está cerca de la playa. A veces pienso en mis antiguos amigos, pero hablamos por videollamada todas las semanas.',
+  q:[['Qu’est-ce qui a changé cette année ?','Il a changé d’école.',['Il a changé d’école.','Il est parti vivre à l’étranger.','Il a commencé à travailler.']],['Comment est sa nouvelle école ?','Plus grande que l’ancienne, près de la plage.',['Plus grande que l’ancienne, près de la plage.','Plus petite que l’ancienne, à la montagne.','Aussi grande que l’ancienne, en ville.']]]},
+ {txt:'Cuando era pequeña, vivía en un pueblo de Asturias. No había internet y jugábamos en la calle todas las tardes. El verano pasado volví al pueblo con mis hijos: fuimos a la playa, comimos en casa de mi tía y vimos que ahora el pueblo es muy diferente.',
+  q:[['Comment était son enfance ?','Elle jouait dans la rue tous les après-midi.',['Elle jouait dans la rue tous les après-midi.','Elle passait ses journées sur internet.','Elle habitait dans une grande ville.']],['Qu’a-t-elle fait l’été passé ?','Elle est retournée au village avec ses enfants.',['Elle est retournée au village avec ses enfants.','Elle a déménagé à Madrid.','Elle a travaillé à la plage.']]]}];
+const BLOCS=[['Bloc 1 · débutant',['tema-0','tema-1','tema-2','tema-3']],['Bloc 2 · fin de 1re année',['tema-4','tema-5','tema-6']],['Bloc 3 · début de 2e année',['tema-7-1','tema-7-2','tema-8']],['Bloc 4 · les passés',['tema-9','tema-10']]];
 function testPage(){
- const qs=[];TEMAS.forEach(t=>{
-  if(t.quiz){shuf(t.quiz.items).slice(0,2).forEach(q=>{const ans=q[2]?q[1]:q[1].toLowerCase();qs.push({t,p:q[0],ans,opts:shuf(q[2]?q[2]:t.quiz.opts),full:(q[0].includes('___')?q[0].replace('___',q[1]):q[1]).replace(/\s*\([^)]*\)/g,'')})})}
-  else{const W=allWords(t);shuf(W).slice(0,2).forEach(w=>{const wr=shuf(W.filter(x=>x.fr!==w.fr)).slice(0,3);qs.push({t,p:'Que veut dire « '+w.es+' » ?',ans:w.fr,opts:shuf([w.fr,...wr.map(x=>x.fr)]),full:w.es})})}});
- app.innerHTML=`<section class="thead"><div class="wrap"><h1>Test de niveau</h1><p>${qs.length} questions, deux par thème, du plus facile au plus difficile. Réponds sans regarder tes notes : c’est pour savoir par où commencer.</p></div></section><div class="wrap"><div class="box stage" id="stage"></div></div>`;
- const res={};let i=0,ok=0;const st=$('#stage');
- const next=()=>{if(!st.isConnected)return;
-  if(i>=qs.length){const order=TEMAS.map(t=>({t,g:res[t.id]||0}));const weak=order.find(x=>x.g<2);const rec=weak?weak.t:TEMAS[TEMAS.length-1];
-   const R={ok,tot:qs.length,rec:rec.id.replace('tema-',''),recN:rec.n,weak:order.filter(x=>x.g<2).map(x=>x.t.id),date:today()};store.set('test',R);markDay();
-   st.innerHTML=`<div class="done-msg"><div class="big">${ok} / ${qs.length}</div><p>${weak?`Conseil : commence par le <b>tema ${esc(rec.n)} · ${esc(rec.title)}</b>.`:'¡Excelente! Tu connais déjà tous les thèmes. Révise ce que tu veux.'}</p><a class="btn or" href="#${rec.id}" style="text-decoration:none;display:inline-flex">Aller au tema ${esc(rec.n)}</a>
-    <div class="tres">${order.map(x=>`<a href="#${x.t.id}" class="${x.g===2?'ok':'ko'}">${x.g===2?'✓':'✗'} Tema ${esc(x.t.n)} · ${esc(x.t.title)}</a>`).join('')}</div>${certHTML()}</div>`;
-   bindCert({n:'test',title:'Test de niveau',id:'test'},'test',ok+' / '+qs.length);return}
-  const q=qs[i];
-  st.innerHTML=`<div class="row" style="justify-content:space-between"><span class="hint">Question ${i+1} / ${qs.length} · Tema ${esc(q.t.n)}</span><span class="hint">Bonnes réponses : ${ok}</span></div><div class="bar"><i style="width:${i/qs.length*100}%"></i></div><p class="q" style="font-size:26px">${esc(q.p)}</p><div class="opts">${q.opts.map(o=>`<button class="opt">${esc(o)}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
+ const mk=(t,kind)=>{const W=allWords(t).filter(w=>w.es.length<32&&!/[\/(…]/.test(w.es));
+  if(kind==='gram'&&t.quiz){const q=shuf(t.quiz.items)[0];const ans=q[2]?q[1]:q[1].toLowerCase();return {t,kind,p:q[0],ans,opts:shuf(q[2]?q[2]:t.quiz.opts),full:(q[0].includes('___')?q[0].replace('___',q[1]):q[1]).replace(/\s*\([^)]*\)/g,'')}}
+  const w=shuf(W)[0];const wr=shuf(W.filter(x=>x.fr!==w.fr)).slice(0,3);const opts=shuf([w.fr,...wr.map(x=>x.fr)]);
+  if(kind==='oral')return {t,kind,p:'Écoute et choisis la bonne traduction.',audio:w.es,ans:w.fr,opts,full:w.es};
+  return {t,kind,p:'Que veut dire « '+w.es+' » ?',ans:w.fr,opts,full:w.es}};
+ const blocs=BLOCS.map(([name,ids],bi)=>{const ts=ids.map(id=>TEMAS.find(t=>t.id===id)).filter(Boolean);
+  const qs=ts.flatMap(t=>[mk(t,'gram'),mk(t,'oral')]);const L=LECT[bi];
+  L.q.forEach(q=>qs.push({t:null,kind:'lect',txt:L.txt,p:q[0],ans:q[1],opts:shuf(q[2]),full:''}));return {name,ts,qs}});
+ const tot=blocs.reduce((a,b)=>a+b.qs.length,0);
+ app.innerHTML=`<section class="thead"><div class="wrap"><h1>Test de niveau</h1><p>Comme le test de l’Instituto Cervantes : du vocabulaire et de la grammaire, de la compréhension à l’audition et à la lecture, du plus facile au plus difficile. 4 blocs, environ 10 minutes. Si un bloc est trop difficile, le test s’arrête. Réponds sans regarder tes notes !</p></div></section><div class="wrap"><div class="box stage" id="stage"></div></div>`;
+ const st=$('#stage');const res={};let bi=0,qi=0,ok=0,done=0,bok=0;
+ const KL={gram:'Grammaire et vocabulaire',oral:'Compréhension à l’audition',lect:'Compréhension à la lecture'};
+ const finish=stopped=>{const all=blocs.slice(0,bi+1).flatMap(b=>b.ts);const weak=all.filter(t=>(res[t.id]||0)<2);
+  const rec=weak[0]||(stopped?blocs[bi].ts[0]:TEMAS[TEMAS.length-1]);
+  const R={ok,tot:done,rec:rec.id.replace('tema-',''),recN:rec.n,weak:weak.map(t=>t.id),date:today(),bloc:bi+1};store.set('test',R);markDay();
+  const lvl=['Débutant : tu commences la 1re année.','Tu maîtrises le début de la 1re année.','Tu as le niveau de fin de 1re année.','Tu as le niveau du début de 2e année.','Tu maîtrises tout ce qui est en ligne. ¡Excelente!'];
+  const reach=stopped?bi:bi+1;
+  st.innerHTML=`<div class="done-msg"><div class="big">${ok} / ${done}</div><p><b>${lvl[Math.min(reach,4)]}</b></p><p>${weak.length?`Conseil : commence par le <b>tema ${esc(rec.n)} · ${esc(rec.title)}</b>.`:'Révise les thèmes que tu veux.'}</p><a class="btn or" href="#${rec.id}" style="text-decoration:none;display:inline-flex">Aller au tema ${esc(rec.n)}</a>
+   <div class="tres">${all.map(t=>`<a href="#${t.id}" class="${(res[t.id]||0)===2?'ok':'ko'}">${(res[t.id]||0)===2?'✓':'✗'} Tema ${esc(t.n)} · ${esc(t.title)}</a>`).join('')}</div>${certHTML()}</div>`;
+  bindCert({n:'test',title:'Test de niveau',id:'test'},'test',ok+' / '+done+' (bloc '+(reach||1)+')')};
+ const next=()=>{if(!st.isConnected)return;const B=blocs[bi];
+  if(qi>=B.qs.length){if(bok/B.qs.length<.6||bi===blocs.length-1){finish(bok/B.qs.length<.6);return}
+   st.innerHTML=`<div class="done-msg"><div class="big">${esc(B.name)} ✓</div><p>${bok} / ${B.qs.length} bonnes réponses. ¡Muy bien! On passe au bloc suivant.</p><button class="btn or" id="nb">Continuer</button> <button class="btn ghost" id="sb">Arrêter ici</button></div>`;
+   $('#nb').addEventListener('click',()=>{bi++;qi=0;bok=0;next()});$('#sb').addEventListener('click',()=>finish(false));return}
+  const q=B.qs[qi];
+  st.innerHTML=`<div class="row" style="justify-content:space-between"><span class="hint">${esc(B.name)} · question ${qi+1} / ${B.qs.length}</span><span class="hint">${KL[q.kind]}</span></div><div class="bar"><i style="width:${(done)/tot*100}%"></i></div>
+   ${q.kind==='lect'?`<div class="lect"><p>${esc(q.txt)}</p>${speakBtn(q.txt)}</div>`:''}
+   ${q.kind==='oral'?`<div class="row"><button class="btn or" id="pl">${SPK.replace('<svg','<svg style="width:20px;height:20px;vertical-align:-4px"')} Écouter</button><button class="btn ghost" id="sl">Plus lentement</button></div>`:''}
+   <p class="q" style="font-size:${q.kind==='gram'?26:21}px">${esc(q.p)}</p><div class="opts">${q.opts.map(o=>`<button class="opt">${esc(o)}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
+  bindSay(st);if(q.kind==='oral'){$('#pl').addEventListener('click',()=>say(q.audio));$('#sl').addEventListener('click',()=>say(q.audio,.55));say(q.audio)}
   st.querySelectorAll('.opt').forEach((b,j)=>b.addEventListener('click',()=>{if(st.dataset.lock)return;st.dataset.lock=1;const g=q.opts[j]===q.ans;b.classList.add(g?'good':'bad');st.querySelectorAll('.opt')[q.opts.indexOf(q.ans)]?.classList.add('good');
-   if(g){ok++;res[q.t.id]=(res[q.t.id]||0)+1}const fb=$('#fb');fb.className='fb '+(g?'good':'bad');fb.textContent=(g?'¡Correcto! ':'')+q.full;
-   setTimeout(()=>{delete st.dataset.lock;i++;next()},g?1000:2000)}));
+   done++;if(g){ok++;bok++;if(q.t)res[q.t.id]=(res[q.t.id]||0)+1}const fb=$('#fb');fb.className='fb '+(g?'good':'bad');fb.textContent=(g?'¡Correcto! ':'')+q.full;
+   setTimeout(()=>{delete st.dataset.lock;qi++;next()},g?1000:2000)}));
  };next();
 }
 function toggleProj(){const on=document.documentElement.classList.toggle('proj');store.set('proj',on);const b=$('#projb');if(b)b.setAttribute('aria-pressed',on)}
