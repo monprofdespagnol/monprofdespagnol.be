@@ -456,7 +456,7 @@ function heroSVG(){return `<svg viewBox="0 0 440 320" role="img" aria-label="Car
 </svg>`}
 
 function home(){
- const pct=t=>{const g=gamesOf(t);const s=g.reduce((a,x)=>a+best(t.id,x.id),0);return `${s} / ${g.length*3} étoiles`};
+ const pct=t=>{const g=gamesOf(t).filter(x=>x.id!=='hard');const s=g.reduce((a,x)=>a+best(t.id,x.id),0);return `${s} / ${g.length*3} étoiles`};
  app.innerHTML=`
  <section class="hero"><div class="wrap">
   <div><h1>Apprends l’espagnol <em>en jouant</em></h1>
@@ -547,10 +547,15 @@ function reto(t){
  });
 }
 
+
+function hardGet(t){return store.get('hard/'+t.id)||{}}
+function hardMark(t,es,good){const h=hardGet(t);if(good){if(h[es]){h[es]--;if(h[es]<=0)delete h[es]}}else h[es]=2;store.set('hard/'+t.id,h)}
+function pickQ(t,pool,n){const h=hardGet(t);const hw=shuf(pool.filter(w=>h[w.es])).slice(0,4);return shuf([...hw,...shuf(pool.filter(w=>!hw.includes(w))).slice(0,n-hw.length)])}
 function gamesOf(t){
  const g=[{id:'quiz',name:'Quiz',d:'Choisis la bonne traduction.'},{id:'mem',name:'Memory',d:'Retrouve les paires espagnol – français.'},{id:'dict',name:'Dictée',d:'Écoute et écris le mot.'},{id:'num',name:'Los números',d:`Écoute et écris le nombre (${t.numMin} à ${t.numMax}).`},{id:'conj',name:'Conjugue',d:t.verbs.slice(0,3).join(', ')+(t.verbs.length>3?'...':'')}];
  if(!t.numMax)g.splice(g.findIndex(x=>x.id==='num'),1);
  g.splice(g.findIndex(x=>x.id==='conj')+1,0,{id:'reto',name:'Contre la montre',d:'Conjugue un maximum en 60 secondes.'});
+ const nh=Object.keys(hardGet(t)).length;if(nh)g.unshift({id:'hard',name:'Mes mots difficiles',d:`${nh} mot${nh>1?'s':''} à retravailler.`});
  if(t.quiz)g.push({id:'q2',name:t.quiz.name,d:'Choisis la bonne réponse.'});
  if(t.nations)g.push({id:'nac',name:'Nacionalidades',d:'Pays → nationalité (él / ella).'});
  return g;
@@ -585,7 +590,7 @@ function vocab(t,p){
 
 function juegos(t,p){
  const gs=gamesOf(t);
- p.innerHTML=`<div class="games">${gs.map(g=>`<button class="gcard" data-g="${g.id}" aria-pressed="${state.game===g.id}"><b>${g.name}</b><small>${esc(g.d)}</small><div class="stars">${starTxt(best(t.id,g.id))}</div></button>`).join('')}</div>
+ p.innerHTML=`<div class="games">${gs.map(g=>`<button class="gcard" data-g="${g.id}" aria-pressed="${state.game===g.id}"><b>${g.name}</b><small>${esc(g.d)}</small><div class="stars">${g.id===`hard`?``:starTxt(best(t.id,g.id))}</div></button>`).join('')}</div>
  ${canSpeak?'':'<p class="box hint">Ton navigateur ne peut pas lire le son : la dictée et les nombres ne fonctionneront pas ici. Essaie avec Chrome, Edge ou Safari.</p>'}
  <div class="box stage" id="stage"><p class="hint">Choisis un jeu ci-dessus.</p></div>`;
  p.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{state.game=b.dataset.g;p.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===b));start(t,state.game);snap()}));
@@ -625,9 +630,20 @@ function typed(box,answer,onDone,next,extra){
 
 function start(t,gid){
  const st=$('#stage');const W=allWords(t);
+ if(gid==='hard'){const h=hardGet(t);const hw=shuf(W.filter(w=>h[w.es]));
+  if(!hw.length){st.innerHTML='<p>Aucun mot difficile pour le moment. ¡Muy bien!</p>';return}
+  st.innerHTML=`<p class="hint">Les mots que tu as ratés dans le quiz et la dictée. Réponds bien deux fois et ils disparaissent de la liste.</p><p>${hw.map(w=>'<b>'+esc(w.es)+'</b>').join(' · ')}</p><button class="btn or" id="hgo">S’entraîner</button>`;
+  $('#hgo').addEventListener('click',()=>{const qs=[...hw,...hw].slice(0,10);
+   run(t,gid,shuf(qs),(q,box,done,next)=>{const wrong=shuf(W.filter(w=>w.fr!==q.fr&&w.cat===q.cat)).slice(0,3);const extra=wrong.length<3?shuf(W.filter(w=>w.fr!==q.fr&&!wrong.includes(w))).slice(0,3-wrong.length):[];
+    const opts=shuf([q,...wrong,...extra]);
+    box.innerHTML=`<div class="row"><p class="q">${esc(q.es)}</p>${speakBtn(q.es)}</div><div class="opts">${opts.map((x,j)=>`<button class="opt" data-j="${j}">${esc(x.fr)}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
+    bindSay(box);say(q.es);
+    box.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{if(box.dataset.done)return;box.dataset.done=1;const g=opts[b.dataset.j]===q;b.classList.add(g?'good':'bad');box.querySelectorAll('.opt')[opts.indexOf(q)].classList.add('good');
+     const fb=$('#fb');fb.className='fb '+(g?'good':'bad');fb.textContent=g?'¡Correcto!':'Réponse : '+q.fr;hardMark(t,q.es,g);done(g);setTimeout(next,g?900:1900)}))})});
+  return}
  if(gid==='quiz'){
   st.innerHTML=`<div class="row"><button class="btn" id="d1">Espagnol → français</button><button class="btn or" id="d2">Français → espagnol</button></div>`;
-  const go=dir=>{const qs=shuf(W).slice(0,10);
+  const go=dir=>{const qs=pickQ(t,W,10);
    run(t,gid,qs,(q,box,done,next)=>{const k=dir?'es':'fr',o=dir?'fr':'es';
     const wrong=shuf(W.filter(w=>w[o]!==q[o]&&w.cat===q.cat)).slice(0,3);
     const extra=wrong.length<3?shuf(W.filter(w=>w[o]!==q[o]&&!wrong.includes(w))).slice(0,3-wrong.length):[];
@@ -638,7 +654,7 @@ function start(t,gid){
      const g=opts[b.dataset.j]===q;b.classList.add(g?'good':'bad');
      box.querySelectorAll('.opt')[opts.indexOf(q)].classList.add('good');
      const fb=$('#fb');fb.className='fb '+(g?'good':'bad');fb.textContent=g?'¡Correcto!':'Réponse : '+q[o];
-     if(!dir)say(q.es);done(g);setTimeout(next,g?900:1900)}));
+     hardMark(t,q.es,g);if(!dir)say(q.es);done(g);setTimeout(next,g?900:1900)}));
    })};
   $('#d1').addEventListener('click',()=>go(true));$('#d2').addEventListener('click',()=>go(false));
  }
@@ -660,11 +676,11 @@ function start(t,gid){
  }
  if(gid==='dict'){
   const pool=W.filter(w=>w.es.split(' ').length<=3&&!/[\/(.]/.test(w.es));
-  const qs=shuf(pool).slice(0,10);
+  const qs=pickQ(t,pool,10);
   run(t,gid,qs,(q,box,done,next)=>{
    box.innerHTML=`<div class="row"><button class="btn or" id="pl">${SPK.replace('<svg','<svg style="width:20px;height:20px;vertical-align:-4px"')} Écouter</button><button class="btn ghost" id="sl">Plus lentement</button><span class="hint">Indice : ${esc(q.fr)}</span></div><p class="hint">Écris ce que tu entends (avec les accents).</p>`;
    $('#pl').addEventListener('click',()=>say(q.es));$('#sl').addEventListener('click',()=>say(q.es,.55));say(q.es);
-   typed(box,q.es,done,next);
+   typed(box,q.es,g=>{hardMark(t,q.es,g);done(g)},next);
   });
  }
  if(gid==='num'){
