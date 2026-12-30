@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon prof d'espagnol</title>
+<meta name="claude:search" content="Mon prof d’espagnol : site d'apprentissage de l'espagnol pour élèves francophones débutants, thèmes 0 (¡Bienvenidos!) et 1 (¿Quién eres?). On y révise le vocabulaire avec des cartes et la prononciation, on joue à des quiz, à un memory, à des dictées, aux nombres et à la conjugaison. Look jaune et orange aux silhouettes espagnoles, sans compte ni données personnelles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffbea,#1c1912);--card:light-dark(#ffffff,#28231a);--ink:light-dark(#1d1a14,#f6efdc);--soft:light-dark(#6b6250,#bdb39c);
+--or:#e8541c;--orD:light-dark(#c2410c,#ff8a4c);--pet:#1d1a14;--sun:#f6c600;--ok:light-dark(#1f7a55,#5fd3a0);--no:light-dark(#9a4a00,#ffb066);--line:light-dark(#efe3b8,#3d3526)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Nunito,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:21px}
+a{color:inherit}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header.top{background:#1d1a14;color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wrap}
+.logo{font:800 26px "Baloo 2",sans-serif;text-decoration:none;color:#fff}
+.logo span{color:var(--sun)}
+nav.main{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:800;min-height:44px;display:inline-flex;align-items:center}
+nav.main a[aria-current=page]{background:var(--sun);color:#1d1a14}
+/* hero */
+.hero{background:#f6c600;color:#1d1a14;overflow:hidden}.hero h1{font-weight:900;text-transform:uppercase;letter-spacing:-.5px}.hero h1 em{font-style:normal;color:#c2410c}.hero p{color:#2b2418}.hero img{width:100%;max-width:520px;height:auto;display:block;align-self:end;justify-self:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:34px}
+.hero p{font-size:19px;max-width:34em}
+.hero svg{width:100%;height:auto;max-height:340px}.hero .wrap{padding-bottom:0}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero img{max-width:480px;margin-inline:auto}}
+.temas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;padding-block:28px}
+.tema{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px;text-decoration:none;display:block}
+.tema:hover{border-color:var(--or)}
+.tema .n{font:800 56px/1 "Baloo 2",sans-serif;color:var(--orD)}
+.tema ul{margin:.4em 0 0;padding-left:1.1em;color:var(--soft)}
+.tema.soon{opacity:.55;pointer-events:none}
+.info{background:#e8541c;color:#fff}.info h3{color:#1d1a14!important}
+.info .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;padding-block:28px}
+.info h3{color:var(--sun)}
+/* tema page */
+.thead{background:#f6c600;color:#1d1a14}.thead h1{font-weight:900;text-transform:uppercase}.thead p{color:#2b2418}
+.thead .wrap{padding-block:22px}
+.thead p{margin:0;max-width:44em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 4px}
+.tabs button{flex:none;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:800;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--pet);color:#fff;border-color:var(--pet)}
+:root[data-theme=dark] .tabs button[aria-selected=true]{background:var(--sun);color:#12343b;border-color:var(--sun)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs button[aria-selected=true]{background:var(--sun);color:#12343b;border-color:var(--sun)}}
+.panel{padding:16px 0 40px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:12px;padding:10px 16px;min-height:44px;font-weight:800;background:var(--pet);color:#fff}
+.btn.or{background:var(--or);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.say{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;width:44px;height:44px;flex:none;display:inline-grid;place-items:center}
+.say svg{width:20px;height:20px}
+select,input[type=text]{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:9px 12px;min-height:44px;font-size:17px}
+input[type=text]{width:100%;max-width:420px}
+.hint{color:var(--soft);font-size:15px}
+/* vocab table */
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:8px}
+.w{display:flex;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 8px}
+.w b{display:block}
+.w span{color:var(--soft);font-size:15px}
+.hidefr .w span{filter:blur(6px)}.hidefr .w:hover span,.hidefr .w:focus-within span{filter:none}
+.hidees .w b{filter:blur(6px)}.hidees .w:hover b,.hidees .w:focus-within b{filter:none}
+/* game */
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-bottom:16px}
+.gcard{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;color:var(--ink)}
+.gcard[aria-pressed=true]{border-color:var(--or);box-shadow:0 0 0 2px var(--or) inset}
+.gcard b{display:block;font:800 19px "Baloo 2",sans-serif}
+.gcard small{color:var(--soft)}
+.stars{color:var(--orD);font-weight:800;letter-spacing:1px}
+.stage{min-height:300px}
+.q{font:800 clamp(26px,5vw,40px)/1.1 "Baloo 2",sans-serif;margin:10px 0 14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.opt{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px;min-height:54px;font-weight:700;text-align:left}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--bg))}
+.opt.bad{border-color:var(--no);background:color-mix(in srgb,var(--no) 15%,var(--bg))}
+.fb{min-height:28px;font-weight:800;margin-top:10px}
+.fb.good{color:var(--ok)}.fb.bad{color:var(--no)}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--or);transition:width .3s}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:520px){.mem{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{min-height:78px;border-radius:12px;border:2px solid var(--line);background:var(--pet);color:var(--pet);font-weight:800;padding:6px;font-size:15px;overflow-wrap:anywhere}
+.tile.open{background:var(--bg);color:var(--ink)}
+.tile.done{background:color-mix(in srgb,var(--ok) 20%,var(--bg));color:var(--ink);border-color:var(--ok)}
+.tile.fr.open,.tile.fr.done{font-style:italic}
+.letters{display:flex;flex-wrap:wrap;gap:6px}
+.letters button{min-width:54px;min-height:54px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 20px "Baloo 2",sans-serif}
+.gram{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:15px;color:var(--soft)}
+.scroll{overflow-x:auto}
+.done-msg{text-align:center;padding:20px}
+.done-msg .big{font:800 54px "Baloo 2",sans-serif;color:var(--orD)}
+footer{background:#1d1a14;color:#e9dfc4;font-size:15px}
+footer .wrap{padding-block:20px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#inicio">Mon prof <span>d’espagnol</span></a>
+  <nav class="main" aria-label="Menu">
+    <a href="#inicio">Accueil</a><a href="#tema-0">Tema 0</a><a href="#tema-1">Tema 1</a>
+  </nav>
+</div></header>
+
+<main id="app"></main>
+
+<footer><div class="wrap">
+  Mon prof d’espagnol · monprofdespagnol.be · Pas de compte, pas de publicité : ce site ne demande ni ne garde aucune donnée personnelle. Tes étoiles restent seulement sur ton appareil.
+</div></footer>
+
+<script>
+{
+// ============ CONTENUS (repris des vocabulaires des séquences LM3 0 et 1) ============
+const T0 = {
+ id:'tema-0', n:'0', title:'¡Bienvenidos!', sub:'Saluer, se présenter, la classe, les nombres de 0 à 20, l’alphabet.',
+ cats:[
+  {k:'Saludos y despedidas', fr:'Saluer et prendre congé', w:[
+   ['Hola','Salut, bonjour'],['¿Qué tal (estás)?','Ça va ?'],['Buenos días','Bonjour (le matin)'],['Buenas tardes','Bonjour (l’après-midi)'],['Buenas noches','Bonsoir / Bonne nuit'],['Adiós','Au revoir'],['Hasta luego','À plus tard'],['Hasta mañana','À demain'],['Hasta pronto','À bientôt'],['Nos vemos','On se voit !'],['Chao','Ciao, salut (pour partir)'],['Encantado / encantada','Enchanté(e)'],['¿Cómo está (usted)?','Comment allez-vous ?'],['Mira, este / esta es...','Regarde, voici...'],['el señor / la señora','monsieur / madame'],['la señorita','mademoiselle']]},
+  {k:'Presentarse', fr:'Se présenter', w:[
+   ['¿Cómo te llamas?','Comment t’appelles-tu ?'],['Me llamo...','Je m’appelle...'],['¿Cuántos años tienes?','Quel âge as-tu ?'],['Tengo... años.','J’ai... ans.'],['¿De dónde eres?','D’où es-tu ?'],['Soy de Bélgica.','Je suis de Belgique.'],['Soy belga.','Je suis belge.'],['Soy estudiante.','Je suis élève.'],['el nombre','le prénom'],['el apellido','le nom de famille'],['la nacionalidad','la nationalité'],['¿Dónde vives?','Où habites-tu ?']]},
+  {k:'Los objetos de la clase', fr:'Les objets de la classe', w:[
+   ['el bolígrafo / el boli','le bic, le stylo'],['el libro','le livre'],['el lápiz','le crayon'],['el cuaderno / la libreta','le cahier'],['la página','la page'],['la silla','la chaise'],['el papel','le papier'],['la mochila','le sac à dos'],['la pizarra','le tableau'],['la ventana','la fenêtre'],['la puerta','la porte'],['la clase','la classe'],['el rotulador','le marqueur'],['la mesa','la table'],['la regla','la latte, la règle'],['la goma','la gomme'],['la carpeta','la farde'],['el estuche','le plumier'],['el diccionario','le dictionnaire'],['el borrador','l’éponge (du tableau)'],['el sacapuntas','le taille-crayon'],['la calculadora','la calculatrice'],['las tijeras','les ciseaux'],['las pinturas','les crayons de couleur']]},
+  {k:'El alumno dice...', fr:'L’élève dit...', w:[
+   ['¿Cómo se dice... en español?','Comment dit-on... en espagnol ?'],['¿Qué significa...?','Que veut dire... ?'],['¿Cómo se escribe...?','Comment écrit-on... ?'],['¿Puedes repetir, por favor?','Peux-tu répéter, s’il te plaît ?'],['Más despacio, por favor.','Plus lentement, s’il te plaît.'],['No entiendo.','Je ne comprends pas.'],['No lo sé.','Je ne sais pas.'],['¿En qué página estamos?','À quelle page sommes-nous ?'],['¿Puedo ir al baño, por favor?','Puis-je aller aux toilettes, s’il vous plaît ?'],['Perdón, he olvidado mi libro.','Pardon, j’ai oublié mon livre.']]},
+  {k:'El profesor dice...', fr:'Le professeur dit...', w:[
+   ['Abrid el libro.','Ouvrez le livre.'],['Cerrad el libro.','Fermez le livre.'],['Escuchad.','Écoutez.'],['Repetid.','Répétez.'],['Leed el texto.','Lisez le texte.'],['Escribid en el cuaderno.','Écrivez dans le cahier.'],['Trabajad en parejas.','Travaillez par deux.'],['Trabajad en grupos.','Travaillez en groupes.'],['Levantad la mano.','Levez la main.'],['Silencio, por favor.','Silence, s’il vous plaît.'],['Sacad la tarea.','Sortez le devoir.'],['Copiad la pizarra.','Recopiez le tableau.'],['¡Muy bien!','Très bien !'],['¡Casi!','Presque !']]},
+  {k:'El español en el mundo', fr:'L’espagnol dans le monde', w:[
+   ['el español / el castellano','l’espagnol, le castillan'],['el catalán','le catalan'],['el gallego','le galicien'],['el vasco (el euskera)','le basque'],['la lengua oficial','la langue officielle'],['el francés','le français'],['el neerlandés','le néerlandais'],['el alemán','l’allemand'],['España','l’Espagne'],['Bélgica','la Belgique'],['español / española','espagnol(e)'],['belga','belge']]}
+ ],
+ numMax:20, numMin:0,
+ verbs:['llamarse','ser','tener'],
+ grammar:'g0'
+};
+const T1 = {
+ id:'tema-1', n:'1', title:'¿Quién eres?', sub:'Les nombres jusqu’à 111, les pays et nationalités, les informations personnelles, les verbes réguliers.',
+ cats:[
+  {k:'Países y nacionalidades', fr:'Pays et nationalités', w:[
+   ['Bélgica','la Belgique'],['España','l’Espagne'],['Francia','la France'],['Alemania','l’Allemagne'],['Italia','l’Italie'],['Inglaterra','l’Angleterre'],['Holanda','les Pays-Bas'],['Portugal','le Portugal'],['Suiza','la Suisse'],['Grecia','la Grèce'],['Rusia','la Russie'],['Marruecos','le Maroc'],['Rumanía','la Roumanie'],['Argentina','l’Argentine'],['México','le Mexique'],['Brasil','le Brésil'],['Canadá','le Canada'],['Estados Unidos','les États-Unis']]},
+  {k:'Información personal', fr:'Les informations personnelles', w:[
+   ['el nombre','le prénom'],['el apellido','le nom de famille'],['la edad','l’âge'],['la nacionalidad','la nationalité'],['la profesión','la profession'],['la dirección','l’adresse'],['el código postal','le code postal'],['el teléfono / el móvil','le téléphone / le portable'],['el correo electrónico','l’adresse e-mail'],['la página web','le site web'],['el cumpleaños','l’anniversaire'],['el idioma','la langue'],['arroba (@)','arobase (@)'],['punto (.)','point (.)'],['guion (-) / guion bajo (_)','tiret (-) / tiret bas (_)'],['el carné de estudiante','la carte d’étudiant']]},
+  {k:'Profesiones', fr:'Professions', w:[
+   ['el / la estudiante','l’élève, l’étudiant(e)'],['el profesor / la profesora','le professeur'],['el médico / la médica','le médecin'],['el actor / la actriz','l’acteur / l’actrice'],['el / la cantante','le chanteur / la chanteuse'],['el psicólogo / la psicóloga','le / la psychologue'],['el / la periodista','le / la journaliste'],['el / la futbolista','le footballeur / la footballeuse'],['el abogado / la abogada','l’avocat(e)'],['el / la recepcionista','le / la réceptionniste']]},
+  {k:'Las palabras para preguntar', fr:'Les mots interrogatifs', w:[
+   ['¿Cómo?','Comment ?'],['¿Dónde?','Où ?'],['¿De dónde?','D’où ?'],['¿Qué?','Que ? Quel ?'],['¿Cuántos? / ¿Cuántas?','Combien ?'],['¿Cuál? / ¿Cuáles?','Quel(s) ? Quelle(s) ?'],['¿Quién? / ¿Quiénes?','Qui ?'],['¿Cuándo?','Quand ?']]},
+  {k:'Frases útiles', fr:'Phrases utiles', w:[
+   ['¿Cuáles son tus apellidos?','Quels sont tes noms de famille ?'],['Tengo quince años.','J’ai quinze ans.'],['Soy de Bélgica. Soy belga.','Je suis de Belgique. Je suis belge.'],['Vivo en Bélgica.','J’habite en Belgique.'],['¿Qué idiomas hablas?','Quelles langues parles-tu ?'],['Hablo francés y un poco de español.','Je parle français et un peu espagnol.'],['¿Cuándo es tu cumpleaños?','Quand est ton anniversaire ?'],['Trabajo en un hospital.','Je travaille dans un hôpital.'],['dar dos besos','faire deux bises'],['dar la mano','serrer la main']]},
+  {k:'Verbos regulares', fr:'Verbes réguliers', w:[
+   ['hablar','parler'],['aprender','apprendre'],['vivir','habiter, vivre'],['estudiar','étudier'],['trabajar','travailler'],['escuchar','écouter'],['comprar','acheter'],['comer','manger'],['leer','lire'],['comprender','comprendre'],['escribir','écrire'],['abrir','ouvrir']]}
+ ],
+ numMax:111, numMin:21,
+ verbs:['hablar','aprender','vivir','estudiar','trabajar','comer','leer','escribir','llamarse','ser','tener'],
+ nations:[['Bélgica','belga','belga'],['España','español','española'],['Francia','francés','francesa'],['Alemania','alemán','alemana'],['Italia','italiano','italiana'],['Inglaterra','inglés','inglesa'],['Holanda','holandés','holandesa'],['Portugal','portugués','portuguesa'],['Suiza','suizo','suiza'],['Grecia','griego','griega'],['Rusia','ruso','rusa'],['Marruecos','marroquí','marroquí'],['Rumanía','rumano','rumana'],['Argentina','argentino','argentina'],['México','mexicano','mexicana'],['Brasil','brasileño','brasileña'],['Canadá','canadiense','canadiense'],['Estados Unidos','estadounidense','estadounidense']],
+ grammar:'g1'
+};
+const TEMAS=[T0,T1];
+const PR=['yo','tú','él / ella / usted','nosotros / nosotras','vosotros / vosotras','ellos / ellas / ustedes'];
+const CONJ={
+ llamarse:['me llamo','te llamas','se llama','nos llamamos','os llamáis','se llaman'],
+ ser:['soy','eres','es','somos','sois','son'],
+ tener:['tengo','tienes','tiene','tenemos','tenéis','tienen'],
+ hablar:['hablo','hablas','habla','hablamos','habláis','hablan'],
+ aprender:['aprendo','aprendes','aprende','aprendemos','aprendéis','aprenden'],
+ vivir:['vivo','vives','vive','vivimos','vivís','viven'],
+ estudiar:['estudio','estudias','estudia','estudiamos','estudiáis','estudian'],
+ trabajar:['trabajo','trabajas','trabaja','trabajamos','trabajáis','trabajan'],
+ comer:['como','comes','come','comemos','coméis','comen'],
+ leer:['leo','lees','lee','leemos','leéis','leen'],
+ escribir:['escribo','escribes','escribe','escribimos','escribís','escriben']
+};
+const VFR={llamarse:'s’appeler',ser:'être',tener:'avoir',hablar:'parler',aprender:'apprendre',vivir:'habiter, vivre',estudiar:'étudier',trabajar:'travailler',comer:'manger',leer:'lire',escribir:'écrire'};
+const ABC=[['A','a'],['B','be'],['C','ce'],['D','de'],['E','e'],['F','efe'],['G','ge'],['H','hache'],['I','i'],['J','jota'],['K','ka'],['L','ele'],['M','eme'],['N','ene'],['Ñ','eñe'],['O','o'],['P','pe'],['Q','cu'],['R','erre'],['S','ese'],['T','te'],['U','u'],['V','uve'],['W','uve doble'],['X','equis'],['Y','i griega'],['Z','zeta']];
+
+// nombres en lettres
+const U=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];
+const D={3:'treinta',4:'cuarenta',5:'cincuenta',6:'sesenta',7:'setenta',8:'ochenta',9:'noventa'};
+function num(n){if(n<30)return U[n];if(n<100){const d=Math.floor(n/10),u=n%10;return D[d]+(u?' y '+U[u]:'')}if(n===100)return 'cien';return 'ciento '+num(n-100)}
+
+// ============ outils ============
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const norm=s=>s.toLowerCase().replace(/[¿?¡!.,;:]/g,'').replace(/\s+/g,' ').trim();
+const flat=s=>norm(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+let VOICE=null;
+function loadVoice(){try{const v=speechSynthesis.getVoices();VOICE=v.find(x=>x.lang==='es-ES')||v.find(x=>x.lang&&x.lang.startsWith('es'))||null}catch(e){}}
+try{loadVoice();speechSynthesis.onvoiceschanged=loadVoice}catch(e){}
+function say(t,rate){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\.\.\./g,' ').replace(/\//g,','));u.lang='es-ES';if(VOICE)u.voice=VOICE;u.rate=rate||0.85;speechSynthesis.speak(u);return true}catch(e){return false}}
+const canSpeak='speechSynthesis' in window;
+const store={get(k){try{return JSON.parse(localStorage.getItem('vamos-'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('vamos-'+k,JSON.stringify(v))}catch(e){}}};
+function stars(p){return p>=.9?3:p>=.7?2:p>=.5?1:0}
+function starTxt(n){return '★'.repeat(n)+'☆'.repeat(3-n)}
+function best(t,g){return (store.get('best')||{})[t+'/'+g]||0}
+function saveBest(t,g,s){const b=store.get('best')||{};if(s>(b[t+'/'+g]||0)){b[t+'/'+g]=s;store.set('best',b)}}
+const allWords=t=>t.cats.flatMap(c=>c.w.map(w=>({es:w[0],fr:w[1],cat:c.k})));
+
+// ============ pages ============
+const app=$('#app');
+let state={route:'inicio',tab:'voc',game:null};
+
+function heroSVG(){return `<svg viewBox="0 0 440 320" role="img" aria-label="Cartes de vocabulaire espagnol : hola, gracias, ¿qué tal?, ¡vamos!">
+<circle cx="350" cy="70" r="46" fill="#e9c46a"/>
+<g stroke="#e9c46a" stroke-width="6" stroke-linecap="round">${Array.from({length:12},(_,k)=>{const a=k*Math.PI/6;return `<line x1="${350+Math.cos(a)*58}" y1="${70+Math.sin(a)*58}" x2="${350+Math.cos(a)*72}" y2="${70+Math.sin(a)*72}"/>`}).join('')}</g>
+<g transform="rotate(-8 140 190)"><rect x="40" y="120" width="190" height="120" rx="16" fill="#14324f"/><text x="135" y="190" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="42" fill="#e9c46a">¡Hola!</text><text x="135" y="222" text-anchor="middle" font-family="Nunito,sans-serif" font-size="16" fill="#cfd9e4">bonjour</text></g>
+<g transform="rotate(6 300 200)"><rect x="210" y="140" width="190" height="120" rx="16" fill="#fbf8f1"/><text x="305" y="205" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="40" fill="#14324f">gracias</text><text x="305" y="236" text-anchor="middle" font-family="Nunito,sans-serif" font-size="16" fill="#5a6b7c">merci</text>
+<circle cx="372" cy="166" r="14" fill="#e9c46a"/><path d="M366 160v12h5l6 5v-22l-6 5z" fill="#14324f"/></g>
+<path d="M40 40h150a16 16 0 0 1 16 16v34a16 16 0 0 1-16 16H90l-22 20 3-20H40a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16z" fill="#fbf8f1"/>
+<text x="115" y="84" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="32" fill="#14324f">¿Qué tal?</text>
+<g transform="rotate(-4 220 290)"><rect x="140" y="268" width="160" height="40" rx="20" fill="#e9c46a"/><text x="220" y="296" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="24" fill="#14324f">¡Vamos!</text></g>
+</svg>`}
+
+function home(){
+ const pct=t=>{const g=gamesOf(t);const s=g.reduce((a,x)=>a+best(t.id,x.id),0);return `${s} / ${g.length*3} étoiles`};
+ app.innerHTML=`
+ <section class="hero"><div class="wrap">
+  <div><h1>Apprends l’espagnol <em>en jouant</em></h1>
+  <p>Du vocabulaire avec le son, des jeux et la grammaire expliquée simplement. Choisis un thème et entraîne-toi à ton rythme, en classe ou à la maison. ¡Vamos!</p>
+  <a class="btn" href="#tema-0" style="display:inline-flex;align-items:center;text-decoration:none">Commencer : tema 0</a></div>
+  <img src="portada.jpg" alt="¡Bienvenidos! Silhouettes d’Espagne : la Sagrada Família, un taureau, une danseuse de flamenco, un éventail et une guitare" width="760" height="925">
+ </div></section>
+ <div class="wrap"><div class="temas">
+  ${TEMAS.map(t=>`<a class="tema" href="#${t.id}"><div class="n">${t.n}</div><h3>${esc(t.title)}</h3><p style="margin:0">${esc(t.sub)}</p><p class="stars" style="margin:.5em 0 0">${pct(t)}</p></a>`).join('')}
+  <div class="tema soon"><div class="n">2</div><h3>Mi casa es tu casa</h3><p style="margin:0">Bientôt.</p></div>
+ </div></div>
+ <section class="info"><div class="wrap">
+  <div><h3>Comment ça marche ?</h3>Dans chaque thème : le <b>vocabulaire</b> avec le son, des <b>jeux</b> et un résumé de <b>grammaire</b>.</div>
+  <div><h3>Écoute</h3>Appuie sur le haut-parleur pour entendre le mot en espagnol. Monte le son de ton appareil.</div>
+  <div><h3>Gagne des étoiles</h3>3 étoiles = 90 % de bonnes réponses. Tes étoiles restent sur ton appareil, rien n’est envoyé.</div>
+ </div></section>`;
+}
+
+function gamesOf(t){
+ const g=[{id:'quiz',name:'Quiz',d:'Choisis la bonne traduction.'},{id:'mem',name:'Memory',d:'Retrouve les paires espagnol – français.'},{id:'dict',name:'Dictée',d:'Écoute et écris le mot.'},{id:'num',name:'Los números',d:`Écoute et écris le nombre (${t.numMin} à ${t.numMax}).`},{id:'conj',name:'Conjugue',d:t.verbs.slice(0,3).join(', ')+(t.verbs.length>3?'...':'')}];
+ if(t.nations)g.push({id:'nac',name:'Nacionalidades',d:'Pays → nationalité (él / ella).'});
+ return g;
+}
+
+function tema(t){
+ app.innerHTML=`<section class="thead"><div class="wrap"><h1>Tema ${t.n} · ${esc(t.title)}</h1><p>${esc(t.sub)}</p></div></section>
+ <div class="wrap"><div class="tabs" role="tablist">
+  ${[['voc','Vocabulario'],['jue','Juegos'],['gra','Gramática']].concat(t.n==='0'?[['abc','El abecedario']]:[]).map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${state.tab===k}">${l}</button>`).join('')}
+ </div><div class="panel" id="panel"></div></div>`;
+ app.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{state.tab=b.dataset.tab;state.game=null;tema(t);snap()}));
+ const p=$('#panel');
+ if(state.tab==='voc')vocab(t,p);else if(state.tab==='jue')juegos(t,p);else if(state.tab==='gra')gram(t,p);else abc(p);
+}
+
+function speakBtn(text){return canSpeak?`<button class="say" data-say="${esc(text)}" aria-label="Écouter : ${esc(text)}">${SPK}</button>`:''}
+function bindSay(root){root.querySelectorAll('[data-say]').forEach(b=>b.addEventListener('click',()=>say(b.dataset.say)))}
+
+function vocab(t,p){
+ p.innerHTML=`<div class="box row"><label class="row"><span class="hint">Catégorie</span><select id="cat"><option value="">Tout</option>${t.cats.map((c,i)=>`<option value="${i}">${esc(c.k)}</option>`).join('')}</select></label>
+ <label class="row"><span class="hint">Se tester</span><select id="hide"><option value="">Tout afficher</option><option value="hidefr">Cacher le français</option><option value="hidees">Cacher l’espagnol</option></select></label>
+ <span class="hint">Astuce : cache une colonne, dis le mot, puis passe le doigt dessus pour vérifier.</span></div><div id="vlist"></div>`;
+ const draw=()=>{const ci=$('#cat').value;const cs=ci===''?t.cats:[t.cats[ci]];
+  $('#vlist').className=$('#hide').value;
+  $('#vlist').innerHTML=cs.map(c=>`<div class="box"><h3>${esc(c.k)} <span class="hint" style="font-family:Nunito">· ${esc(c.fr)}</span></h3><div class="voc">${c.w.map(w=>`<div class="w" tabindex="0">${speakBtn(w[0])}<div><b>${esc(w[0])}</b><span>${esc(w[1])}</span></div></div>`).join('')}</div></div>`).join('')
+  + (t.n==='0'?`<div class="box"><h3>Los números del 0 al 20</h3><div class="voc">${Array.from({length:21},(_,i)=>`<div class="w">${speakBtn(num(i))}<div><b>${i} · ${num(i)}</b></div></div>`).join('')}</div></div>`:
+     `<div class="box"><h3>Los números del 21 al 111</h3><p class="hint">De 16 à 29 : un seul mot (veintiuno, veintidós). À partir de 31 : trois mots avec y (treinta y uno). 100 = cien, 101 = ciento uno.</p><div class="voc">${[21,22,23,26,30,31,40,45,50,60,70,80,90,99,100,101,110,111].map(i=>`<div class="w">${speakBtn(num(i))}<div><b>${i} · ${num(i)}</b></div></div>`).join('')}</div></div>`);
+  bindSay($('#vlist'))};
+ $('#cat').addEventListener('change',draw);$('#hide').addEventListener('change',draw);draw();
+}
+
+function juegos(t,p){
+ const gs=gamesOf(t);
+ p.innerHTML=`<div class="games">${gs.map(g=>`<button class="gcard" data-g="${g.id}" aria-pressed="${state.game===g.id}"><b>${g.name}</b><small>${esc(g.d)}</small><div class="stars">${starTxt(best(t.id,g.id))}</div></button>`).join('')}</div>
+ ${canSpeak?'':'<p class="box hint">Ton navigateur ne peut pas lire le son : la dictée et les nombres ne fonctionneront pas ici. Essaie avec Chrome, Edge ou Safari.</p>'}
+ <div class="box stage" id="stage"><p class="hint">Choisis un jeu ci-dessus.</p></div>`;
+ p.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{state.game=b.dataset.g;p.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===b));start(t,state.game);snap()}));
+ if(state.game)start(t,state.game);
+}
+
+// ---- moteur de questions générique ----
+function run(t,gid,qs,render){
+ const st=$('#stage');let i=0,ok=0;
+ const next=()=>{
+  if(i>=qs.length){const s=stars(ok/qs.length);saveBest(t.id,gid,s);
+   st.innerHTML=`<div class="done-msg"><div class="big">${ok} / ${qs.length}</div><p class="stars" style="font-size:28px">${starTxt(s)}</p><p>${s===3?'¡Perfecto! Bravo !':s>=1?'¡Muy bien! Encore un essai pour 3 étoiles ?':'¡Ánimo! Révise le vocabulaire et réessaie.'}</p><button class="btn or" id="again">Rejouer</button></div>`;
+   $('#again').addEventListener('click',()=>start(t,gid));
+   const c=document.querySelector(`[data-g="${gid}"] .stars`);if(c)c.textContent=starTxt(best(t.id,gid));return}
+  st.innerHTML=`<div class="row" style="justify-content:space-between"><span class="hint">Question ${i+1} / ${qs.length}</span><span class="hint">Bonnes réponses : ${ok}</span></div><div class="bar"><i style="width:${i/qs.length*100}%"></i></div><div id="qz"></div>`;
+  render(qs[i],$('#qz'),good=>{if(good)ok++;i++;},next);
+ };
+ next();
+}
+function typed(box,answer,onDone,next,extra){
+ box.insertAdjacentHTML('beforeend',`<form class="row" id="tf" autocomplete="off"><input type="text" id="ans" autocapitalize="off" spellcheck="false" aria-label="Ta réponse"><button class="btn">Vérifier</button></form>
+ <div class="row" style="margin-top:8px">${'áéíóúñ¿¡'.split('').map(c=>`<button type="button" class="btn ghost" data-ch="${c}" style="min-width:44px">${c}</button>`).join('')}</div><div class="fb" id="fb"></div>`);
+ const inp=$('#ans');inp.focus();
+ box.querySelectorAll('[data-ch]').forEach(b=>b.addEventListener('click',()=>{inp.setRangeText(b.dataset.ch,inp.selectionStart,inp.selectionEnd,'end');inp.focus()}));
+ let answered=false;
+ $('#tf').addEventListener('submit',e=>{e.preventDefault();
+  if(answered){next();return}
+  const v=inp.value;if(!v.trim())return;answered=true;
+  const ans=[].concat(answer);const fb=$('#fb');
+  if(ans.some(a=>norm(a)===norm(v))){fb.className='fb good';fb.textContent='¡Correcto!';onDone(true)}
+  else if(ans.some(a=>flat(a)===flat(v))){fb.className='fb bad';fb.textContent='Presque ! Attention aux accents : '+ans[0];onDone(false)}
+  else{fb.className='fb bad';fb.textContent='Réponse : '+ans[0];onDone(false)}
+  inp.readOnly=true;$('#tf .btn').textContent='Suivant →';$('#tf .btn').focus();
+  if(extra)extra();
+ });
+}
+
+function start(t,gid){
+ const st=$('#stage');const W=allWords(t);
+ if(gid==='quiz'){
+  st.innerHTML=`<div class="row"><button class="btn" id="d1">Espagnol → français</button><button class="btn or" id="d2">Français → espagnol</button></div>`;
+  const go=dir=>{const qs=shuf(W).slice(0,10);
+   run(t,gid,qs,(q,box,done,next)=>{const k=dir?'es':'fr',o=dir?'fr':'es';
+    const wrong=shuf(W.filter(w=>w[o]!==q[o]&&w.cat===q.cat)).slice(0,3);
+    const extra=wrong.length<3?shuf(W.filter(w=>w[o]!==q[o]&&!wrong.includes(w))).slice(0,3-wrong.length):[];
+    const opts=shuf([q,...wrong,...extra]);
+    box.innerHTML=`<div class="row"><p class="q">${esc(q[k])}</p>${dir?speakBtn(q.es):''}</div><div class="opts">${opts.map((x,j)=>`<button class="opt" data-j="${j}">${esc(x[o])}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
+    bindSay(box);if(dir)say(q.es);
+    box.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{if(box.dataset.done)return;box.dataset.done=1;
+     const g=opts[b.dataset.j]===q;b.classList.add(g?'good':'bad');
+     box.querySelectorAll('.opt')[opts.indexOf(q)].classList.add('good');
+     const fb=$('#fb');fb.className='fb '+(g?'good':'bad');fb.textContent=g?'¡Correcto!':'Réponse : '+q[o];
+     if(!dir)say(q.es);done(g);setTimeout(next,g?900:1900)}));
+   })};
+  $('#d1').addEventListener('click',()=>go(true));$('#d2').addEventListener('click',()=>go(false));
+ }
+ if(gid==='mem'){
+  const ws=shuf(W.filter(w=>w.es.length<24&&w.fr.length<26)).slice(0,6);
+  const tiles=shuf(ws.flatMap((w,i)=>[{i,t:w.es,fr:0},{i,t:w.fr,fr:1}]));
+  let open=[],found=0,tries=0;
+  st.innerHTML=`<p class="hint">Retourne deux cartes : un mot espagnol et sa traduction.</p><div class="mem">${tiles.map((x,j)=>`<button class="tile ${x.fr?'fr':''}" data-j="${j}" aria-label="Carte ${j+1}">${esc(x.t)}</button>`).join('')}</div><p class="hint" id="mi">Essais : 0</p>`;
+  st.querySelectorAll('.tile').forEach(b=>b.addEventListener('click',()=>{const x=tiles[b.dataset.j];
+   if(b.classList.contains('open')||b.classList.contains('done')||open.length===2)return;
+   b.classList.add('open');b.setAttribute('aria-label',x.t);if(!x.fr)say(x.t);open.push(b);
+   if(open.length===2){tries++;$('#mi').textContent='Essais : '+tries;const [a,c]=open.map(e=>tiles[e.dataset.j]);
+    if(a.i===c.i&&a.fr!==c.fr){open.forEach(e=>{e.classList.remove('open');e.classList.add('done')});open=[];found++;
+     if(found===6){const s=tries<=9?3:tries<=12?2:1;saveBest(t.id,gid,s);
+      st.insertAdjacentHTML('beforeend',`<div class="done-msg"><div class="big">¡Bravo!</div><p>${tries} essais</p><p class="stars" style="font-size:28px">${starTxt(s)}</p><button class="btn or" id="again">Rejouer</button></div>`);
+      $('#again').addEventListener('click',()=>start(t,gid));const c2=document.querySelector(`[data-g="mem"] .stars`);if(c2)c2.textContent=starTxt(best(t.id,gid))}}
+    else setTimeout(()=>{open.forEach(e=>{e.classList.remove('open');e.setAttribute('aria-label','Carte')});open=[]},1100)}
+  }));
+ }
+ if(gid==='dict'){
+  const pool=W.filter(w=>w.es.split(' ').length<=3&&!/[\/(.]/.test(w.es));
+  const qs=shuf(pool).slice(0,10);
+  run(t,gid,qs,(q,box,done,next)=>{
+   box.innerHTML=`<div class="row"><button class="btn or" id="pl">${SPK.replace('<svg','<svg style="width:20px;height:20px;vertical-align:-4px"')} Écouter</button><button class="btn ghost" id="sl">Plus lentement</button><span class="hint">Indice : ${esc(q.fr)}</span></div><p class="hint">Écris ce que tu entends (avec les accents).</p>`;
+   $('#pl').addEventListener('click',()=>say(q.es));$('#sl').addEventListener('click',()=>say(q.es,.55));say(q.es);
+   typed(box,q.es,done,next);
+  });
+ }
+ if(gid==='num'){
+  const qs=shuf(Array.from({length:t.numMax-t.numMin+1},(_,i)=>i+t.numMin)).slice(0,10);
+  run(t,gid,qs,(q,box,done,next)=>{
+   box.innerHTML=`<div class="row"><button class="btn or" id="pl">${SPK.replace('<svg','<svg style="width:20px;height:20px;vertical-align:-4px"')} Écouter</button><button class="btn ghost" id="sl">Plus lentement</button></div><p class="hint">Écris le nombre en chiffres.</p>`;
+   $('#pl').addEventListener('click',()=>say(num(q)));$('#sl').addEventListener('click',()=>say(num(q),.55));say(num(q));
+   typed(box,String(q),done,next,()=>{$('#fb').textContent+=' · '+q+' = '+num(q)});
+  });
+ }
+ if(gid==='conj'){
+  const qs=shuf(t.verbs.flatMap(v=>PR.map((p,i)=>({v,i})))).slice(0,10);
+  run(t,gid,qs,(q,box,done,next)=>{
+   box.innerHTML=`<p class="hint">Conjugue au présent : ${esc(q.v)} (${esc(VFR[q.v])})</p><p class="q">${esc(PR[q.i])} …</p>`;
+   typed(box,CONJ[q.v][q.i],done,next,()=>say(CONJ[q.v][q.i]));
+  });
+ }
+ if(gid==='nac'){
+  const qs=shuf(t.nations.flatMap(n=>[{n,f:0},{n,f:1}])).slice(0,10);
+  run(t,gid,qs,(q,box,done,next)=>{
+   box.innerHTML=`<p class="hint">Écris la nationalité.</p><p class="q">${esc(q.f?'Ella':'Él')} es de ${esc(q.n[0])}. ${q.f?'Es':'Es'} …</p>`;
+   typed(box,q.n[q.f+1],done,next,()=>say((q.f?'Ella':'Él')+' es '+q.n[q.f+1]));
+  });
+ }
+}
+
+function vtable(vs){return `<div class="scroll"><table><thead><tr><th></th>${vs.map(v=>`<th>${v}<br><span style="font-weight:400">${esc(VFR[v])}</span></th>`).join('')}</tr></thead><tbody>${PR.map((p,i)=>`<tr><td class="name"><b>${p}</b></td>${vs.map(v=>`<td>${CONJ[v][i]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function gram(t,p){
+ if(t.n==='0')p.innerHTML=`<div class="gram">
+  <div class="box"><h3>Se présenter : llamarse, ser, tener</h3>${vtable(['llamarse','ser','tener'])}
+  <p><b>llamarse</b> → le prénom : <i>Me llamo Sara.</i><br><b>ser</b> → l’origine, la nationalité, la profession : <i>Soy de Bélgica. Soy belga.</i><br><b>tener</b> → l’âge : <i>Tengo catorce años</i> (j’ai 14 ans).</p></div>
+  <div class="box"><h3>À retenir</h3><ul>
+   <li>Le pronom n’est pas obligatoire : <i>(Yo) me llamo Lucas.</i></li>
+   <li><b>usted / ustedes</b> = vouvoiement de politesse (3e personne).</li>
+   <li><b>vosotros / vosotras</b> = vous (plusieurs amis).</li>
+   <li>La négation : <b>no</b> + verbe : <i>No soy francés.</i></li>
+   <li>Informel : <i>Hola, ¿qué tal?</i> · Formel : <i>Buenos días, ¿cómo está usted?</i></li></ul></div>
+  <div class="box"><h3>Les articles</h3>
+   <table><tbody><tr><td></td><th>masculin</th><th>féminin</th></tr>
+   <tr><td><b>le, la, les</b></td><td>el libro → los libros</td><td>la regla → las reglas</td></tr>
+   <tr><td><b>un, une, des</b></td><td>un lápiz → unos lápices</td><td>una goma → unas gomas</td></tr></tbody></table>
+   <p><b>Hay</b> (il y a) + un / una / dos... : <i>En mi mochila hay un libro, una regla y dos bolígrafos.</i></p></div>
+  <div class="box"><h3>L’alphabet et la prononciation</h3><ul>
+   <li>Les lettres sont féminines : <i>la a, la be, la eñe</i>.</li>
+   <li>La <b>ñ</b> n’existe pas en français : <i>España, niño, mañana</i>.</li>
+   <li>Le <b>h</b> ne se prononce pas : <i>hola, hablar</i>.</li></ul>
+   <p class="hint">Va dans l’onglet « El abecedario » pour écouter chaque lettre.</p></div></div>`;
+ else p.innerHTML=`<div class="gram">
+  <div class="box"><h3>Les verbes réguliers au présent</h3>${vtable(['hablar','aprender','vivir'])}
+   <p>Verbe régulier = radical + terminaison : <i>habl-ar → habl-o</i>.<br><b>vivir en</b> + lieu : <i>Vivo en Bélgica.</i> · <b>hablar</b> + langue (sans article) : <i>Hablo francés.</i> · <b>trabajar en</b> : <i>Trabajo en un hospital.</i></p></div>
+  <div class="box"><h3>Rappel : llamarse, ser, tener</h3>${vtable(['llamarse','ser','tener'])}</div>
+  <div class="box"><h3>Les nationalités</h3><ul>
+   <li><b>-o → -a</b> : argentino → argentina</li>
+   <li><b>consonne → + a</b> : francés → francesa, alemán → alemana (pas d’accent au féminin !)</li>
+   <li><b>-a, -e, -í</b> : une seule forme : belga, canadiense, marroquí</li>
+   <li>La langue = le masculin singulier : <i>Hablo francés, inglés y español.</i></li>
+   <li>Les nationalités s’écrivent avec une minuscule.</li></ul></div>
+  <div class="box"><h3>Le genre et le nombre</h3>
+   <p>Souvent <b>masculins</b> : -o (el libro), -or (el profesor), -aje (el viaje), -ma (el problema, el idioma).<br>Souvent <b>féminins</b> : -a (la mochila), -ción (la canción), -dad (la ciudad).</p>
+   <p><b>¡Atención!</b> el día, el mapa, el problema, el sofá · la mano, la foto, la moto, la radio.</p>
+   <p><b>Pluriel</b> : voyelle → + s (la clase → las clases) · consonne → + es (el profesor → los profesores) · -z → -ces (el lápiz → los lápices).</p></div>
+  <div class="box"><h3>Les nombres</h3><p>De 16 à 29 : un seul mot (dieciséis, veintiuno, veintidós). À partir de 31 : trois mots avec <b>y</b> (treinta y uno). Devant un nom : <i>veintiún años, veintiuna chicas</i>. 100 = <b>cien</b>, 101 = <b>ciento uno</b>.</p></div>
+  <div class="box"><h3>Culture : les noms</h3><p>En Espagne et dans beaucoup de pays d’Amérique latine, on a un prénom (ou deux) et <b>deux apellidos</b> : le premier nom du père et le premier nom de la mère.<br><i>Juan García López + Ana Martín Ruiz → Pablo García Martín.</i></p></div></div>`;
+}
+function abc(p){
+ p.innerHTML=`<div class="box"><h3>El abecedario</h3><p class="hint">Appuie sur une lettre pour entendre son nom. Puis épelle ton prénom !</p>
+ <div class="letters">${ABC.map(([l,n])=>`<button data-say="${n}" aria-label="${l} : ${n}">${l}</button>`).join('')}</div>
+ <p id="lname" class="q" aria-live="polite"></p></div>
+ <div class="box"><h3>Épelle un mot</h3><form class="row" id="spf" autocomplete="off"><input type="text" id="spw" aria-label="Mot à épeler" placeholder="Écris un prénom ou un mot"><button class="btn">Épeler</button></form><p id="spo" class="hint" aria-live="polite"></p></div>`;
+ p.querySelectorAll('[data-say]').forEach(b=>b.addEventListener('click',()=>{say(b.dataset.say);$('#lname').textContent=b.getAttribute('aria-label')}));
+ $('#spf').addEventListener('submit',e=>{e.preventDefault();const w=$('#spw').value.toUpperCase().normalize('NFC');
+  const m=Object.fromEntries(ABC);const parts=[...w].map(c=>m[c]||m[c.normalize('NFD').replace(/[\u0300-\u036f]/g,'')]).filter(Boolean);
+  $('#spo').textContent=parts.join(' · ');say(parts.join(', '),.8)});
+}
+
+// ============ routeur ============
+function route(){
+ const h=location.hash.slice(1)||'inicio';const t=TEMAS.find(x=>x.id===h);
+ if(h!==state.route){state.tab='voc';state.game=null}
+ state.route=t?h:'inicio';
+ document.querySelectorAll('nav.main a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+state.route?'page':'false'));
+ if(t)tema(t);else home();
+ window.scrollTo(0,0);
+}
+function snap(){}
+const h=window.claude?.hot;
+if(h){h.snapshot(()=>({tab:state.tab,game:state.game,route:state.route}))}
+const boot=d=>{if(d&&d.route&&d.route===(location.hash.slice(1)||'inicio')){state.route=d.route;state.tab=d.tab||'voc';state.game=d.game||null}route()};
+addEventListener('hashchange',route);
+if(h&&h.ready)h.ready(boot);else boot(h?.data??{});
+}
+</script>
+</body>
+</html>
