@@ -102,6 +102,23 @@ th{font-size:15px;color:var(--soft)}
 .scroll{overflow-x:auto}
 .done-msg{text-align:center;padding:20px}
 .done-msg .big{font:800 54px "Baloo 2",sans-serif;color:var(--orD)}
+/* bienvenida */
+.frase{background:#1d1a14;color:#fff}
+.frase .wrap{padding-block:30px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.frase blockquote{margin:0;font:800 clamp(26px,4.4vw,42px)/1.1 Archivo,sans-serif;color:#f6c600}
+.frase .fr{color:#e9dfc4;margin:.4em 0 0;font-size:17px}
+.frase .row .btn{background:#e8541c}
+.frase .say{background:transparent;color:#fff;border-color:#5a5040}
+.cifras{padding-block:34px}
+.cifras h2{max-width:22em}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.num{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+.num b{display:block;font:900 clamp(34px,5vw,48px)/1 Archivo,sans-serif;color:var(--orD)}
+.num span{display:block;margin-top:6px}
+.paises{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.paises span{background:#f6c600;color:#1d1a14;border-radius:999px;padding:6px 12px;font-weight:800;font-size:15px}
+.fuente{color:var(--soft);font-size:14px;margin-top:14px}
+@media(max-width:600px){.frase .wrap{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer{background:#1d1a14;color:#e9dfc4;font-size:15px}
 footer .wrap{padding-block:20px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -233,7 +250,27 @@ function home(){
   <a class="btn" href="#tema-0" style="display:inline-flex;align-items:center;text-decoration:none">Commencer : tema 0</a></div>
   <img src="portada.jpg" alt="¡Bienvenidos! Silhouettes d’Espagne : la Sagrada Família, un taureau, une danseuse de flamenco, un éventail et une guitare" width="760" height="925">
  </div></section>
- <div class="wrap"><div class="temas">
+
+ <section class="frase" aria-live="polite"><div class="wrap">
+  <div><blockquote id="fes"></blockquote><p class="fr" id="ffr"></p></div>
+  <div class="row">${speakBtn('x').replace('data-say="x"','id="fsay"')}<button class="btn" id="fnext">Otra frase</button></div>
+ </div></section>
+ <section class="cifras"><div class="wrap">
+  <h2>El español en el mundo : une langue pour aller loin</h2>
+  <p style="margin:0;max-width:44em">En apprenant l’espagnol, tu rejoins une des plus grandes communautés de la planète. Voici quelques chiffres :</p>
+  <div class="nums">
+   <div class="num"><b>+640</b><span>millions de personnes peuvent parler espagnol</span></div>
+   <div class="num"><b>+520</b><span>millions l’ont comme langue maternelle : la 3<sup>e</sup> communauté au monde</span></div>
+   <div class="num"><b>+24</b><span>millions d’élèves l’apprennent, comme toi</span></div>
+   <div class="num"><b>2<sup>e</sup></b><span>langue des pages web, juste après l’anglais</span></div>
+   <div class="num"><b>+70</b><span>millions de personnes le parlent aux États-Unis</span></div>
+   <div class="num"><b>21</b><span>pays et territoires où l’espagnol est langue officielle</span></div>
+  </div>
+  <div class="paises">${['España','México','Colombia','Argentina','Perú','Venezuela','Chile','Ecuador','Guatemala','Cuba','Bolivia','República Dominicana','Honduras','Paraguay','El Salvador','Nicaragua','Costa Rica','Panamá','Uruguay','Puerto Rico','Guinea Ecuatorial'].map(x=>`<span>${x}</span>`).join('')}</div>
+  <p class="fuente">Source : Instituto Cervantes, <a href="https://observatoriodelespanol.cervantes.org/documentos/Informe_El_Espanol_lengua_para_el_mundo_2026.pdf">El español: lengua para el mundo. Informe 2026</a>.</p>
+ </div></section>
+ <div class="wrap" style="padding-top:10px"><h2 style="margin:0">Choisis ton thème</h2></div>
+ <div class="wrap"><div class="temas" style="padding-top:14px">
   ${TEMAS.map(t=>`<a class="tema" href="#${t.id}"><div class="n">${t.n}</div><h3>${esc(t.title)}</h3><p style="margin:0">${esc(t.sub)}</p><p class="stars" style="margin:.5em 0 0">${pct(t)}</p></a>`).join('')}
   <div class="tema soon"><div class="n">2</div><h3>Mi casa es tu casa</h3><p style="margin:0">Bientôt.</p></div>
  </div></div>
@@ -244,6 +281,11 @@ function home(){
  </div></section>`;
 }
 
+
+const FRASES=[['Poco a poco se va lejos.','Petit à petit, on va loin.'],['Querer es poder.','Vouloir, c’est pouvoir.'],['Nunca es tarde para aprender.','Il n’est jamais trop tard pour apprendre.'],['Equivocarse también es aprender.','Se tromper, c’est aussi apprendre.'],['El que la sigue, la consigue.','Qui persévère réussit.'],['Cada palabra nueva es una puerta abierta.','Chaque nouveau mot est une porte ouverte.'],['Hoy un poco, mañana un poco más.','Un peu aujourd’hui, un peu plus demain.'],['¡Tú puedes!','Tu peux le faire !'],['Hablar otra lengua es tener otra mirada.','Parler une autre langue, c’est avoir un autre regard.'],['Paso a paso se llega lejos.','Pas à pas, on arrive loin.']];
+let fi=Math.floor(Math.random()*FRASES.length);
+function frase(){const e=$('#fes');if(!e)return;const [es,fr]=FRASES[fi];e.textContent=es;$('#ffr').textContent=fr;const b=$('#fsay');if(b){b.dataset.say=es;b.setAttribute('aria-label','Écouter : '+es)}}
+function bindFrase(){frase();const n=$('#fnext');if(n)n.addEventListener('click',()=>{fi=(fi+1)%FRASES.length;frase()});const b=$('#fsay');if(b)b.addEventListener('click',()=>say(b.dataset.say))}
 function gamesOf(t){
  const g=[{id:'quiz',name:'Quiz',d:'Choisis la bonne traduction.'},{id:'mem',name:'Memory',d:'Retrouve les paires espagnol – français.'},{id:'dict',name:'Dictée',d:'Écoute et écris le mot.'},{id:'num',name:'Los números',d:`Écoute et écris le nombre (${t.numMin} à ${t.numMax}).`},{id:'conj',name:'Conjugue',d:t.verbs.slice(0,3).join(', ')+(t.verbs.length>3?'...':'')}];
  if(t.nations)g.push({id:'nac',name:'Nacionalidades',d:'Pays → nationalité (él / ella).'});
@@ -439,7 +481,7 @@ function route(){
  if(h!==state.route){state.tab='voc';state.game=null}
  state.route=t?h:'inicio';
  document.querySelectorAll('nav.main a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+state.route?'page':'false'));
- if(t)tema(t);else home();
+ if(t)tema(t);else{home();bindFrase()}
  window.scrollTo(0,0);
 }
 function snap(){}
