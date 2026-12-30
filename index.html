@@ -156,6 +156,9 @@ footer .wrap{padding-block:20px}
 .surpw{font:800 56px/1.1 Archivo,sans-serif;color:var(--orD,#c2410c)}
 @keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){.surp i{display:none}.surpbox{animation:none}}
+.cert{margin-top:18px;border-top:1px dashed #ddd;padding-top:14px;text-align:left}
+.certcard{border:3px solid var(--orD,#c2410c);border-radius:16px;padding:14px 18px;background:#fffbea;margin:10px 0;text-align:center}
+.certh{font:800 18px Archivo,sans-serif;color:var(--orD,#c2410c)}.certc{font:800 20px monospace;letter-spacing:2px}
 #print{display:none}
 @media print{body>*:not(#print){display:none!important}#print{display:block;font:11pt/1.35 Nunito,Arial,sans-serif;color:#000}#print h1{font-size:18pt;margin:0}#print h2{font-size:12pt;margin:14px 0 4px;break-after:avoid}#print table{width:100%;border-collapse:collapse}#print td{border:1px solid #999;padding:3px 6px;width:50%}#print tr{break-inside:avoid}}
 </style>
@@ -553,8 +556,8 @@ function reto(t){
   const nq=()=>{const v=t.verbs[Math.floor(Math.random()*t.verbs.length)],i=Math.floor(Math.random()*6);q={v,i};$('#rv').textContent=v+' ('+VFR[v]+')';$('#rp').textContent=PR[i]+' …';inp.value='';inp.focus()};
   const finish=()=>{clearInterval(tm);if(!st.isConnected)return;const rec=store.get('reto/'+t.id)||0;if(ok>rec)store.set('reto/'+t.id,ok);
    const s=ok>=15?3:ok>=10?2:ok>=5?1:0;saveBest(t.id,'reto',s);
-   st.innerHTML=`<div class="done-msg"><div class="big">${ok}</div><p>bonnes réponses en 60 secondes${ok>rec?' · nouveau record !':''}</p><p class="stars" style="font-size:28px">${starTxt(s)}</p><p class="hint">5 = ★ · 10 = ★★ · 15 = ★★★</p><button class="btn or" id="again">Rejouer</button></div>`;
-   $('#again').addEventListener('click',()=>reto(t));const c=document.querySelector('[data-g="reto"] .stars');if(c)c.textContent=starTxt(best(t.id,'reto'))};
+   st.innerHTML=`<div class="done-msg"><div class="big">${ok}</div><p>bonnes réponses en 60 secondes${ok>rec?' · nouveau record !':''}</p><p class="stars" style="font-size:28px">${starTxt(s)}</p><p class="hint">5 = ★ · 10 = ★★ · 15 = ★★★</p><button class="btn or" id="again">Rejouer</button>${certHTML()}</div>`;
+   $('#again').addEventListener('click',()=>reto(t));bindCert(t,'reto',ok+' en 60 s');const c=document.querySelector('[data-g="reto"] .stars');if(c)c.textContent=starTxt(best(t.id,'reto'))};
   const tm=setInterval(()=>{if(!st.isConnected){clearInterval(tm);return}left=Math.max(0,Math.ceil((end-Date.now())/1000));$('#clk').textContent=left+' s';$('#tb').style.width=(left/60*100)+'%';if(left<=0)finish()},250);
   $('#rf').addEventListener('submit',e=>{e.preventDefault();if(!inp.value.trim())return;const a=CONJ[q.v][q.i],fb=$('#fb');
    if(norm(inp.value)===norm(a)){ok++;$('#sc').textContent=ok;fb.className='fb good';fb.textContent='¡Correcto!'}else{fb.className='fb bad';fb.textContent=PR[q.i]+' '+a}
@@ -567,6 +570,26 @@ function reto(t){
 function hardGet(t){return store.get('hard/'+t.id)||{}}
 function hardMark(t,es,good){const h=hardGet(t);if(good){if(h[es]){h[es]--;if(h[es]<=0)delete h[es]}}else h[es]=2;store.set('hard/'+t.id,h)}
 function pickQ(t,pool,n){const h=hardGet(t);const hw=shuf(pool.filter(w=>h[w.es])).slice(0,4);return shuf([...hw,...shuf(pool.filter(w=>!hw.includes(w))).slice(0,n-hw.length)])}
+
+function hcode(str){let h=0x811c9dc5;for(const c of str+'|mpde-2026'){h^=c.charCodeAt(0);h=Math.imul(h,0x01000193)>>>0}return h.toString(36).toUpperCase().padStart(7,'0').slice(-6)}
+function certHTML(){return `<div class="cert" id="cert"><p class="hint">Un devoir ? Écris ton prénom et ton nom pour créer ton certificat.</p><form class="row" id="cf" autocomplete="off"><input type="text" id="cn" placeholder="Prénom Nom" aria-label="Prénom et nom" maxlength="40"><button class="btn">Créer mon certificat</button></form><div id="cout"></div></div>`}
+function bindCert(t,gid,score){const f=$('#cf');if(!f)return;
+ f.addEventListener('submit',e=>{e.preventDefault();const nm=$('#cn').value.trim().replace(/\|/g,' ');if(!nm)return;
+  const d=new Date(),pad=n=>String(n).padStart(2,'0');const dt=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  const g=(gamesOf(t).find(x=>x.id===gid)||{name:gid}).name;
+  const line=[nm,'Tema '+t.n,g,score,dt].join(' | ');const c=hcode(line);const full=line+' | '+c;
+  $('#cout').innerHTML=`<div class="certcard"><div class="certh">Certificat · Mon prof d’espagnol</div><p><b>${esc(nm)}</b></p><p>Tema ${esc(t.n)} · ${esc(t.title)}<br>${esc(g)} : <b>${esc(score)}</b></p><p class="hint">${dt}</p><p class="certc">Code : ${c}</p></div>
+  <p class="hint">Fais une capture d’écran ou copie la ligne ci-dessous et envoie-la à ton professeur.</p><div class="row"><input type="text" readonly id="cl" value="${esc(full)}" style="flex:1 1 280px"><button class="btn ghost" id="cc" type="button">Copier</button></div>`;
+  $('#cc').addEventListener('click',()=>{const i=$('#cl');i.select();(navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).then(()=>{$('#cc').textContent='Copié ✓'}).catch(()=>{document.execCommand('copy');$('#cc').textContent='Copié ✓'})});
+  $('#cf').remove()})}
+function verifPage(){
+ app.innerHTML=`<section class="thead"><div class="wrap"><h1>Vérifier un certificat</h1><p>Page pour le professeur : colle la ligne envoyée par l’élève.</p></div></section><div class="wrap"><div class="box"><form class="row" id="vf" autocomplete="off"><input type="text" id="vl" style="flex:1 1 400px" placeholder="Prénom Nom | Tema 8 | Quiz | 9 / 10 | 2027-01-05 18:30 | ABC123" aria-label="Ligne du certificat"><button class="btn">Vérifier</button></form><div class="fb" id="vr"></div>
+ <p class="hint">Si tu as seulement une capture d’écran, recopie les informations dans le même ordre, séparées par « | ».</p></div></div>`;
+ $('#vf').addEventListener('submit',e=>{e.preventDefault();const parts=$('#vl').value.split('|').map(x=>x.trim());const r=$('#vr');
+  if(parts.length<6){r.className='fb bad';r.textContent='Ligne incomplète : il faut 6 éléments séparés par « | ».';return}
+  const c=parts.pop().toUpperCase();const ok=hcode(parts.join(' | '))===c;
+  r.className='fb '+(ok?'good':'bad');r.textContent=ok?'✓ Certificat valide : '+parts.join(' · '):'✗ Code incorrect : le certificat a été modifié ou mal recopié.'});
+}
 function gamesOf(t){
  const g=[{id:'quiz',name:'Quiz',d:'Choisis la bonne traduction.'},{id:'mem',name:'Memory',d:'Retrouve les paires espagnol – français.'},{id:'dict',name:'Dictée',d:'Écoute et écris le mot.'},{id:'num',name:'Los números',d:`Écoute et écris le nombre (${t.numMin} à ${t.numMax}).`},{id:'conj',name:'Conjugue',d:t.verbs.slice(0,3).join(', ')+(t.verbs.length>3?'...':'')}];
  if(!t.numMax)g.splice(g.findIndex(x=>x.id==='num'),1);
@@ -618,8 +641,8 @@ function run(t,gid,qs,render){
  const st=$('#stage');let i=0,ok=0;
  const next=()=>{if(!st.isConnected)return;
   if(i>=qs.length){const s=stars(ok/qs.length);saveBest(t.id,gid,s);
-   st.innerHTML=`<div class="done-msg"><div class="big">${ok} / ${qs.length}</div><p class="stars" style="font-size:28px">${starTxt(s)}</p><p>${s===3?'¡Perfecto! Bravo !':s>=1?'¡Muy bien! Encore un essai pour 3 étoiles ?':'¡Ánimo! Révise le vocabulaire et réessaie.'}</p><button class="btn or" id="again">Rejouer</button></div>`;
-   $('#again').addEventListener('click',()=>start(t,gid));
+   st.innerHTML=`<div class="done-msg"><div class="big">${ok} / ${qs.length}</div><p class="stars" style="font-size:28px">${starTxt(s)}</p><p>${s===3?'¡Perfecto! Bravo !':s>=1?'¡Muy bien! Encore un essai pour 3 étoiles ?':'¡Ánimo! Révise le vocabulaire et réessaie.'}</p><button class="btn or" id="again">Rejouer</button>${certHTML()}</div>`;
+   $('#again').addEventListener('click',()=>start(t,gid));bindCert(t,gid,ok+' / '+qs.length);
    const c=document.querySelector(`[data-g="${gid}"] .stars`);if(c)c.textContent=starTxt(best(t.id,gid));return}
   st.innerHTML=`<div class="row" style="justify-content:space-between"><span class="hint">Question ${i+1} / ${qs.length}</span><span class="hint">Bonnes réponses : ${ok}</span></div><div class="bar"><i style="width:${i/qs.length*100}%"></i></div><div id="qz"></div>`;
   render(qs[i],$('#qz'),good=>{if(good)ok++;i++;},next);
@@ -685,8 +708,8 @@ function start(t,gid){
    if(open.length===2){tries++;$('#mi').textContent='Essais : '+tries;const [a,c]=open.map(e=>tiles[e.dataset.j]);
     if(a.i===c.i&&a.fr!==c.fr){open.forEach(e=>{e.classList.remove('open');e.classList.add('done')});open=[];found++;
      if(found===6){const s=tries<=9?3:tries<=12?2:1;saveBest(t.id,gid,s);
-      st.insertAdjacentHTML('beforeend',`<div class="done-msg"><div class="big">¡Bravo!</div><p>${tries} essais</p><p class="stars" style="font-size:28px">${starTxt(s)}</p><button class="btn or" id="again">Rejouer</button></div>`);
-      $('#again').addEventListener('click',()=>start(t,gid));const c2=document.querySelector(`[data-g="mem"] .stars`);if(c2)c2.textContent=starTxt(best(t.id,gid))}}
+      st.insertAdjacentHTML('beforeend',`<div class="done-msg"><div class="big">¡Bravo!</div><p>${tries} essais</p><p class="stars" style="font-size:28px">${starTxt(s)}</p><button class="btn or" id="again">Rejouer</button>${certHTML()}</div>`);
+      $('#again').addEventListener('click',()=>start(t,gid));bindCert(t,gid,tries+' essais');const c2=document.querySelector(`[data-g="mem"] .stars`);if(c2)c2.textContent=starTxt(best(t.id,gid))}}
     else setTimeout(()=>{open.forEach(e=>{e.classList.remove('open');e.setAttribute('aria-label','Carte')});open=[]},1100)}
   }));
  }
@@ -1008,7 +1031,7 @@ function route(){
  if(h!==state.route){state.tab='voc';state.game=null}
  state.route=(t||pg)?h:'inicio';
  document.querySelectorAll('nav.main a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+state.route?'page':'false'));ddb.classList.toggle('cur',!!t);
- if(t)tema(t);else if(pg)pg();else{home();bindFrase()}
+ if(h==='verif'){state.route='verif';verifPage()}else if(t)tema(t);else if(pg)pg();else{home();bindFrase()}
  window.scrollTo(0,0);
 }
 function snap(){}
