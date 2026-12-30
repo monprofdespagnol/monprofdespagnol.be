@@ -292,8 +292,12 @@ function voiceScore(x){const n=(x.name||'').toLowerCase(),l=(x.lang||'').replace
  if(x.localService===false)s+=5;return s}
 function loadVoice(){try{const v=speechSynthesis.getVoices().filter(x=>voiceScore(x)>=0).sort((a,b)=>voiceScore(b)-voiceScore(a));VOICE=v[0]||null}catch(e){}}
 try{loadVoice();speechSynthesis.onvoiceschanged=loadVoice}catch(e){}
-function say(t,rate){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\.\.\./g,' ').replace(/≠/g,',').replace(/___/g,' ').replace(/\//g,','));u.lang=VOICE?VOICE.lang:'es-ES';if(VOICE)u.voice=VOICE;u.rate=rate||0.9;u.pitch=1;speechSynthesis.speak(u);return true}catch(e){return false}}
-const canSpeak='speechSynthesis' in window;
+let AUD={},CUR=null;fetch('audio/index.json').then(r=>r.ok?r.json():{}).then(j=>{AUD=j}).catch(()=>{});
+function say(t,rate){const k=String(t).trim();
+ if(AUD[k]){try{speechSynthesis.cancel()}catch(e){}if(CUR)CUR.pause();CUR=new Audio('audio/'+AUD[k]+'.mp3');CUR.playbackRate=rate&&rate<=.6?.75:rate&&rate<=.8?.9:1;CUR.preservesPitch=true;CUR.play().catch(()=>sayTTS(t,rate));return true}
+ return sayTTS(t,rate)}
+function sayTTS(t,rate){try{if(CUR)CUR.pause();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\.\.\./g,' ').replace(/≠/g,',').replace(/___/g,' ').replace(/\//g,','));u.lang=VOICE?VOICE.lang:'es-ES';if(VOICE)u.voice=VOICE;u.rate=rate||0.9;u.pitch=1;speechSynthesis.speak(u);return true}catch(e){return false}}
+const canSpeak=true;
 const store={get(k){try{return JSON.parse(localStorage.getItem('vamos-'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('vamos-'+k,JSON.stringify(v))}catch(e){}}};
 function stars(p){return p>=.9?3:p>=.7?2:p>=.5?1:0}
 function starTxt(n){return '★'.repeat(n)+'☆'.repeat(3-n)}
@@ -773,6 +777,11 @@ function cNavidad(p){p.innerHTML=`<div class="gram wide">
  </div>`}
 function cultura(){page('Cultura','Découvre l’Espagne : ses langues, ses régions, sa famille royale, ses fêtes et Noël.',[['len','Las lenguas',cLenguas],['map','Comunidades y provincias',cMapa],['rea','La Familia Real',cReal],['fie','Las fiestas',cFiestas],['nav','La Navidad',cNavidad]])}
 const PAGES={gramatica,pronunciacion,vocabulario,cultura};
+window.__sayList=()=>{const L=new Set();const add=x=>{if(x)L.add(String(x).trim())};
+ TEMAS.forEach(t=>{t.cats.forEach(c=>c.w.forEach(w=>add(w[0])));(t.nations||[]).forEach(n=>{add('Él es '+n[1]);add('Ella es '+n[2])});if(t.quiz)t.quiz.items.forEach(q=>add(q[0].replace('___',q[1])))});
+ for(let i=0;i<=111;i++)add(num(i));Object.values(CONJ).forEach(v=>v.forEach(add));
+ PARES.forEach(x=>{add(x[0]);add(x[1])});GEN.forEach(x=>add(x[0]));FRASES.forEach(x=>add(x[0]));ABC.forEach(x=>add(x[1]));FIESTAS.forEach(x=>add(x[0]));
+ return [...L]};
 
 // ============ routeur ============
 const ddb=$('#ddb'),ddm=$('#ddm');
