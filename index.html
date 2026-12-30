@@ -125,6 +125,8 @@ th{font-size:15px;color:var(--soft)}
 .dd>button.cur{background:var(--sun);color:#1d1a14}
 .ddm{position:absolute;right:0;top:calc(100% + 6px);background:#1d1a14;border:2px solid #4a4130;border-radius:14px;padding:6px;min-width:230px;z-index:20;display:flex;flex-direction:column;gap:2px}
 .ddm[hidden]{display:none}
+.ddh{color:#f6c600;font:800 13px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.5px;padding:8px 14px 2px}.dds{color:#bdb39c;padding:6px 14px 8px;font-style:italic}
+.anio{display:inline-block;background:#1d1a14;color:#f6c600;border-radius:999px;padding:6px 14px;margin:18px 0 0;font-size:17px}
 @media(max-width:600px){.ddm{right:auto;left:0}.dd>button{padding:6px 10px;font-size:15px;min-height:40px}}
 .ddm a{border-radius:10px!important;white-space:nowrap}
 /* outils */
@@ -151,7 +153,7 @@ footer .wrap{padding-block:20px}
 <header class="top"><div class="wrap">
   <a class="logo" href="#inicio">Mon prof <span>d’espagnol</span></a>
   <nav class="main" aria-label="Menu">
-    <a href="#inicio">Accueil</a><a href="#gramatica">Gramática</a><a href="#pronunciacion">Pronunciación</a><a href="#vocabulario">Vocabulario</a><a href="#cultura">Cultura</a><div class="dd"><button type="button" id="ddb" aria-expanded="false" aria-controls="ddm">Temas <span aria-hidden="true">▾</span></button><div class="ddm" id="ddm" hidden><a href="#tema-0">Tema 0 · ¡Bienvenidos!</a><a href="#tema-1">Tema 1 · ¿Quién eres?</a><a href="#tema-2">Tema 2 · ¡Mi casa es tu casa!</a><a href="#tema-3">Tema 3 · ¿Cómo es tu familia?</a><a href="#tema-4">Tema 4 · ¡Nos vamos de viaje!</a><a href="#tema-5">Tema 5 · ¿Qué haces normalmente?</a><a href="#tema-6">Tema 6 · ¡Me encanta!</a></div></div>
+    <a href="#inicio">Accueil</a><a href="#gramatica">Gramática</a><a href="#pronunciacion">Pronunciación</a><a href="#vocabulario">Vocabulario</a><a href="#cultura">Cultura</a><div class="dd"><button type="button" id="ddb" aria-expanded="false" aria-controls="ddm">Temas <span aria-hidden="true">▾</span></button><div class="ddm" id="ddm" hidden></div></div>
   </nav>
 </div></header>
 
@@ -429,10 +431,7 @@ function home(){
   <a class="tema" href="#cultura"><div class="n">ES</div><h3>Cultura</h3><p style="margin:0">Les langues, les régions, la famille royale, les fêtes et Noël en Espagne.</p></a>
  </div></div>
  <div class="wrap"><h2 style="margin:0">Choisis ton thème</h2></div>
- <div class="wrap"><div class="temas" style="padding-top:14px">
-  ${TEMAS.map(t=>`<a class="tema" href="#${t.id}"><div class="n">${t.n}</div><h3>${esc(t.title)}</h3><p style="margin:0">${esc(t.sub)}</p><p class="stars" style="margin:.5em 0 0">${pct(t)}</p></a>`).join('')}
-  
- </div></div>
+ ${[[1,'1re année'],[2,'2e année']].map(([y,l])=>{const ts=TEMAS.filter(t=>(t.y||1)===y);return `<div class="wrap"><h3 class="anio">${l}</h3><div class="temas" style="padding-top:8px">${ts.length?ts.map(t=>`<a class="tema" href="#${t.id}"><div class="n">${t.n}</div><h3>${esc(t.title)}</h3><p style="margin:0">${esc(t.sub)}</p><p class="stars" style="margin:.5em 0 0">${pct(t)}</p></a>`).join(''):'<div class="tema soon"><div class="n">7</div><h3>Bientôt…</h3><p style="margin:0">Les thèmes de 2e année arrivent.</p></div>'}</div></div>`}).join('')}
  <section class="info"><div class="wrap">
   <div><h3>Comment ça marche ?</h3>Dans chaque thème : le <b>vocabulaire</b> avec le son, des <b>jeux</b> et un résumé de <b>grammaire</b>.</div>
   <div><h3>Écoute</h3>Appuie sur le haut-parleur pour entendre le mot en espagnol. Monte le son de ton appareil.</div>
@@ -859,6 +858,8 @@ window.__sayList=()=>{const L=new Set();const add=x=>{if(x)L.add(String(x).trim(
 
 // ============ routeur ============
 const ddb=$('#ddb'),ddm=$('#ddm');
+const YEARS=[[1,'1re année'],[2,'2e année']];
+ddm.innerHTML=YEARS.map(([y,l])=>{const ts=TEMAS.filter(t=>(t.y||1)===y);return `<div class="ddh">${l}</div>`+(ts.length?ts.map(t=>`<a href="#${t.id}">Tema ${t.n} · ${esc(t.title)}</a>`).join(''):'<span class="dds">Bientôt</span>')}).join('');
 const ddSet=o=>{ddm.hidden=!o;ddb.setAttribute('aria-expanded',o)};
 ddb.addEventListener('click',e=>{e.stopPropagation();ddSet(ddm.hidden)});
 document.addEventListener('click',e=>{if(!e.target.closest('.dd'))ddSet(false)});
