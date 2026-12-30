@@ -141,7 +141,7 @@ footer .wrap{padding-block:20px}
 <header class="top"><div class="wrap">
   <a class="logo" href="#inicio">Mon prof <span>d’espagnol</span></a>
   <nav class="main" aria-label="Menu">
-    <a href="#inicio">Accueil</a><a href="#tema-0">Tema 0</a><a href="#tema-1">Tema 1</a><a href="#gramatica">Gramática</a><a href="#pronunciacion">Pronunciación</a><a href="#vocabulario">Vocabulario</a>
+    <a href="#inicio">Accueil</a><a href="#gramatica">Gramática</a><a href="#pronunciacion">Pronunciación</a><a href="#vocabulario">Vocabulario</a><a href="#tema-0">Tema 0</a><a href="#tema-1">Tema 1</a>
   </nav>
 </div></header>
 
@@ -281,16 +281,16 @@ function home(){
   <div class="paises">${['España','México','Colombia','Argentina','Perú','Venezuela','Chile','Ecuador','Guatemala','Cuba','Bolivia','República Dominicana','Honduras','Paraguay','El Salvador','Nicaragua','Costa Rica','Panamá','Uruguay','Puerto Rico','Guinea Ecuatorial'].map(x=>`<span>${x}</span>`).join('')}</div>
   <p class="fuente">Source : Instituto Cervantes, <a href="https://observatoriodelespanol.cervantes.org/documentos/Informe_El_Espanol_lengua_para_el_mundo_2026.pdf">El español: lengua para el mundo. Informe 2026</a>.</p>
  </div></section>
- <div class="wrap" style="padding-top:10px"><h2 style="margin:0">Choisis ton thème</h2></div>
- <div class="wrap"><div class="temas" style="padding-top:14px">
-  ${TEMAS.map(t=>`<a class="tema" href="#${t.id}"><div class="n">${t.n}</div><h3>${esc(t.title)}</h3><p style="margin:0">${esc(t.sub)}</p><p class="stars" style="margin:.5em 0 0">${pct(t)}</p></a>`).join('')}
-  <div class="tema soon"><div class="n">2</div><h3>Mi casa es tu casa</h3><p style="margin:0">Bientôt.</p></div>
- </div></div>
- <div class="wrap"><h2 style="margin:0">Pour progresser</h2></div>
+ <div class="wrap" style="padding-top:10px"><h2 style="margin:0">Pour progresser</h2></div>
  <div class="wrap"><div class="temas outils" style="padding-top:14px">
   <a class="tema" href="#gramatica"><div class="n">Aa</div><h3>Gramática y ortografía</h3><p style="margin:0">Le genre, le pluriel, la tilde et la ponctuation. Avec des exercices.</p></a>
   <a class="tema" href="#pronunciacion"><div class="n">¡Oh!</div><h3>Pronunciación</h3><p style="margin:0">L’alphabet et tous les sons, à écouter et à répéter. Jeu : écoute et choisis.</p></a>
   <a class="tema" href="#vocabulario"><div class="n">A–Z</div><h3>Vocabulario</h3><p style="margin:0">Tous les mots des thèmes au même endroit, avec un moteur de recherche.</p></a>
+ </div></div>
+ <div class="wrap"><h2 style="margin:0">Choisis ton thème</h2></div>
+ <div class="wrap"><div class="temas" style="padding-top:14px">
+  ${TEMAS.map(t=>`<a class="tema" href="#${t.id}"><div class="n">${t.n}</div><h3>${esc(t.title)}</h3><p style="margin:0">${esc(t.sub)}</p><p class="stars" style="margin:.5em 0 0">${pct(t)}</p></a>`).join('')}
+  <div class="tema soon"><div class="n">2</div><h3>Mi casa es tu casa</h3><p style="margin:0">Bientôt.</p></div>
  </div></div>
  <section class="info"><div class="wrap">
   <div><h3>Comment ça marche ?</h3>Dans chaque thème : le <b>vocabulaire</b> avec le son, des <b>jeux</b> et un résumé de <b>grammaire</b>.</div>
